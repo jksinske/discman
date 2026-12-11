@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DISCMAN</title>
+<style>
+  :root{
+    --bg:#08090c; --bg2:#0e1014; --panel:#14161c; --panel2:#1b1e26;
+    --ink:#f4f5f8; --muted:#99a0ab; --faint:#656b74;
+    --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.05);
+    --metalA:#2b2f38; --metalB:#13151a;
+    --shadow:0 30px 80px rgba(0,0,0,.6);
+    --glow:rgba(150,210,255,.22);
+    --holo:linear-gradient(118deg,#8fe6ff 0%,#c7b8ff 24%,#ffc2e8 46%,#ffe6a8 66%,#b8ffd9 86%,#8fe6ff 100%);
+    --disc:conic-gradient(from 210deg,#bfefff,#d7c6ff,#ffc9ea,#fff0c0,#c6ffe0,#bfefff,#e3c8ff,#bfefff);
+  }
+  html[data-theme="light"]{
+    --bg:#e7eaef; --bg2:#f2f4f7; --panel:#fbfcfe; --panel2:#eceff3;
+    --ink:#121419; --muted:#59606b; --faint:#8a909a;
+    --line:rgba(0,0,0,.09); --line2:rgba(0,0,0,.055);
+    --metalA:#f4f5f8; --metalB:#d7dbe2;
+    --shadow:0 26px 60px rgba(40,55,80,.16);
+    --glow:rgba(120,170,230,.3);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -5%, var(--glow), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,"Segoe UI","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    transition:background .3s,color .3s;
+  }
+  .mono{font-family:"SFMono-Regular",ui-monospace,"Consolas",monospace}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  a{color:inherit;text-decoration:none}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font:inherit;
+    font-weight:700;border-radius:13px;padding:12px 20px;font-size:14px;transition:transform .15s,filter .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-holo{background:var(--holo);color:#111318;
+    box-shadow:0 8px 24px rgba(143,230,255,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+  .btn-holo:hover{filter:brightness(1.05);box-shadow:0 12px 30px rgba(143,230,255,.38)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--panel)}
+  .btn-lg{padding:16px 30px;font-size:15.5px;border-radius:15px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line2)}
+  .bar{display:flex;align-items:center;gap:13px;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;font-size:14px}
+  .logo .cd{width:20px;height:20px;border-radius:50%;background:var(--disc);animation:spin 7s linear infinite;
+    position:relative;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.3)}
+  .logo .cd::after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--bg)}
+  .spacer{flex:1}
+  .ver{font-size:11px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  .tbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);cursor:pointer;font-size:15px;display:grid;place-items:center;transition:transform .25s}
+  .tbtn:hover{transform:rotate(-20deg)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* hero */
+  .hero{text-align:center;padding:72px 0 30px;position:relative}
+  .kicker{font-size:12px;letter-spacing:.26em;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:22px}
+  h1{font-size:clamp(36px,6vw,66px);line-height:1.04;letter-spacing:-.03em;font-weight:860}
+  h1 .g{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:17px;margin:22px auto 30px;max-width:30em}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .meta{margin-top:20px;font-size:12px;color:var(--faint);letter-spacing:.03em}
+
+  /* hero disc centerpiece */
+  .stage{position:relative;width:360px;max-width:92vw;margin:48px auto 0;aspect-ratio:1/1}
+  .well{position:absolute;inset:0;border-radius:50%;
+    background:linear-gradient(150deg,var(--metalA),var(--metalB));
+    box-shadow:var(--shadow),inset 0 2px 1px rgba(255,255,255,.14),inset 0 -8px 20px rgba(0,0,0,.45);
+    border:1px solid var(--line);padding:26px}
+  .disc{position:absolute;inset:26px;border-radius:50%;background:var(--disc);
+    animation:spin 11s linear infinite;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 8px 26px rgba(0,0,0,.4)}
+  .disc::before{content:"";position:absolute;inset:11%;border-radius:50%;
+    background:repeating-radial-gradient(circle at center,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);mix-blend-mode:screen}
+  .label{position:absolute;inset:36%;border-radius:50%;background:linear-gradient(160deg,#ff9ec4,#9a7bff);
+    box-shadow:inset 0 0 0 5px rgba(255,255,255,.16)}
+  .hole{position:absolute;inset:46.5%;border-radius:50%;background:var(--bg2);
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 0 0 7px rgba(255,255,255,.07)}
+  .sheen{position:absolute;inset:26px;border-radius:50%;pointer-events:none;
+    background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.4) 50%,transparent 58%);animation:sheen 11s linear infinite}
+  @keyframes sheen{to{transform:rotate(-360deg)}}
+  .np{position:absolute;left:-14px;bottom:30px;background:color-mix(in srgb,var(--panel) 82%,transparent);
+    backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:11px 15px;text-align:left;
+    box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .np .t{font-size:9.5px;letter-spacing:.18em;color:var(--faint)}
+  .np .s{font-size:13.5px;font-weight:700;margin-top:3px}
+  .keys{position:absolute;right:-10px;bottom:26px;display:flex;gap:9px}
+  .key{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:13px;color:var(--ink);
+    background:linear-gradient(145deg,var(--metalA),var(--metalB));border:1px solid var(--line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.3)}
+  .key.p{background:var(--holo);color:#111318;border:none}
+  .reflect{width:300px;max-width:80vw;height:60px;margin:14px auto 0;border-radius:50%;
+    background:radial-gradient(ellipse at center,var(--glow),transparent 70%);filter:blur(6px);opacity:.7}
+
+  /* essentials strip */
+  .ess{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px 0 30px}
+  .pill{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 15px;
+    display:inline-flex;align-items:center;gap:7px;background:var(--panel)}
+  .pill .d{width:6px;height:6px;border-radius:50%;background:var(--holo)}
+
+  /* feature rows */
+  .feats{padding:60px 0 30px}
+  .feats .lead2{text-align:center;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;margin-bottom:54px}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin:40px 0}
+  .frow:nth-child(even) .fvis{order:2}
+  .ftext h3{font-size:clamp(20px,2.4vw,26px);letter-spacing:-.02em;margin-bottom:12px}
+  .ftext p{color:var(--muted);font-size:15.5px;max-width:26em}
+  .fvis{aspect-ratio:4/3;border-radius:22px;border:1px solid var(--line);overflow:hidden;position:relative;
+    background:linear-gradient(165deg,var(--panel),var(--panel2));display:grid;place-items:center}
+
+  .vdisc{width:150px;height:150px;border-radius:50%;background:var(--disc);animation:spin 9s linear infinite;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.35);position:relative}
+  .vdisc::after{content:"";position:absolute;inset:42%;border-radius:50%;background:var(--panel2);box-shadow:0 0 0 6px rgba(0,0,0,.18)}
+
+  .cases{display:flex;gap:-10px;position:relative;height:150px;align-items:center}
+  .case{width:96px;height:130px;border-radius:10px;margin-left:-34px;border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 10px 22px rgba(0,0,0,.35);position:relative;overflow:hidden}
+  .case:first-child{margin-left:0}
+  .case::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.5),transparent 40%);opacity:.5}
+  .c1{background:linear-gradient(160deg,#ff9ec4,#d96fa3)}
+  .c2{background:linear-gradient(160deg,#cfd4dd,#9aa1ac)}
+  .c3{background:linear-gradient(160deg,#3a3f49,#15171c)}
+  .c4{background:linear-gradient(160deg,#ffe6a8,#d8b25a)}
+
+  .rainbox{width:150px;height:150px;border-radius:18px;background:linear-gradient(170deg,#23303f,#121a24);
+    position:relative;overflow:hidden;border:1px solid var(--line)}
+  .rainbox::before{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(74deg,rgba(180,220,255,.55) 0 1px,transparent 1px 9px);
+    animation:rain .7s linear infinite;opacity:.6}
+  @keyframes rain{to{transform:translateY(9px)}}
+  .rainbox .cover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:12px;
+    background:linear-gradient(160deg,#ff9ec4,#9a7bff);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+
+  .eq{display:flex;align-items:flex-end;gap:7px;height:110px}
+  .eq i{width:11px;border-radius:5px;background:var(--holo);animation:eq 1.1s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}
+  .eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+  @keyframes eq{0%,100%{height:28px}50%{height:100px}}
+  .filechips{position:absolute;bottom:20px;display:flex;gap:8px}
+  .filechips span{font-size:11px;font-weight:700;color:var(--ink);background:var(--panel2);border:1px solid var(--line);
+    border-radius:8px;padding:5px 10px}
+
+  .andmore{text-align:center;margin-top:46px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+  .andmore .lab{color:var(--faint);font-size:13px;align-self:center;margin-right:4px}
+
+  /* install */
+  .install{padding:66px 0}
+  .install h2{text-align:center;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin-bottom:8px}
+  .install .sub{text-align:center;color:var(--muted);font-size:15px;margin-bottom:44px}
+  .taps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;
+    border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+  .tap{padding:28px 24px;border-right:1px solid var(--line2);position:relative}
+  .tap:last-child{border-right:none}
+  .tap .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;
+    background:linear-gradient(145deg,var(--metalA),var(--metalB));border:1px solid var(--line);margin-bottom:14px;font-family:ui-monospace,monospace}
+  .tap h4{font-size:16px;margin-bottom:7px}
+  .tap p{color:var(--muted);font-size:14px}
+
+  /* final */
+  .final{text-align:center;padding:92px 0 40px}
+  .final .cd{width:64px;height:64px;border-radius:50%;background:var(--disc);margin:0 auto 24px;position:relative;
+    animation:spin 6s linear infinite;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+  .final .cd::after{content:"";position:absolute;inset:42%;border-radius:50%;background:var(--bg)}
+  .final h2{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.02em;margin-bottom:26px}
+  footer{border-top:1px solid var(--line2);padding:28px 0;text-align:center;color:var(--faint);font-size:13px}
+
+  @media(max-width:760px){
+    .frow{grid-template-columns:1fr;gap:18px;margin:48px 0}
+    .frow:nth-child(even) .fvis{order:0}
+    .fvis{aspect-ratio:16/10}
+    .taps{grid-template-columns:1fr}
+    .tap{border-right:none;border-bottom:1px solid var(--line2)}
+    .tap:last-child{border-bottom:none}
+    .np{left:0}.keys{right:0}
+    .ver{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo"><span class="cd"></span>DISCMAN</div>
+    <div class="spacer"></div>
+    <span class="ver mono">3.0</span>
+    <button class="tbtn" id="theme" aria-label="테마">◐</button>
+    <a class="btn btn-holo" href="#get">다운로드</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">주머니 속 CD 플레이어</div>
+    <h1>앨범 커버가<br><span class="g">디스크</span>가 되어 돌아요</h1>
+    <p class="lead">금속 데크에 올려 놓으면 노래가 흘러요. 차트에서 꺼내 듣고, 비슷한 곡으로 이어 가고, 창밖 날씨가 화면에 내려요.</p>
+    <div class="cta">
+      <a class="btn btn-holo btn-lg" href="#get">다운로드</a>
+      <a class="btn btn-ghost btn-lg" href="#install">설치 안내</a>
+    </div>
+    <div class="meta mono">버전 3.0 · 2026.12.11 · Android 8.0+ · 약 10MB · 무료</div>
+
+    <div class="stage">
+      <div class="well"></div>
+      <div class="disc"></div>
+      <div class="label"></div>
+      <div class="hole"></div>
+      <div class="sheen"></div>
+      <div class="np"><div class="t mono">NOW PLAYING</div><div class="s">오늘의 플레이리스트</div></div>
+      <div class="keys"><div class="key">◀◀</div><div class="key p">▶</div><div class="key">▶▶</div></div>
+    </div>
+    <div class="reflect"></div>
+  </div>
+</section>
+
+<!-- ESSENTIALS -->
+<div class="wrap">
+  <div class="ess">
+    <span class="pill"><span class="d"></span>무료</span>
+    <span class="pill"><span class="d"></span>광고 없음</span>
+    <span class="pill"><span class="d"></span>로그인 없음</span>
+    <span class="pill"><span class="d"></span>자동 업데이트</span>
+    <span class="pill"><span class="d"></span>오프라인 소장</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="feats">
+  <div class="wrap">
+    <div class="lead2">디스크맨은 이렇게 들어요</div>
+
+    <div class="frow">
+      <div class="fvis"><div class="vdisc"></div></div>
+      <div class="ftext"><h3>디스크가 진짜로 돌아요</h3>
+        <p>앨범 커버가 CD로 올라가 금속 데크 위에서 회전해요. 레버를 당기면 도는 속도가 바뀌고요.</p></div>
+    </div>
+
+    <div class="frow">
+      <div class="fvis"><div class="cases"><div class="case c1"></div><div class="case c2"></div><div class="case c3"></div><div class="case c4"></div></div></div>
+      <div class="ftext"><h3>네 가지 금속, 넘겨 보는 케이스</h3>
+        <p>핑크 · 실버 · 블랙 … 테마마다 데크의 색과 질감이 달라요. 쥬얼 케이스를 넘기며 앨범을 골라요.</p></div>
+    </div>
+
+    <div class="frow">
+      <div class="fvis"><div class="rainbox"><div class="cover"></div></div></div>
+      <div class="ftext"><h3>창밖 날씨가 화면 안으로</h3>
+        <p>비와 눈이 재생 화면 위로 내려요. 날씨 앱과 이으면 지금 하늘을 그대로 따라가요.</p></div>
+    </div>
+
+    <div class="frow">
+      <div class="fvis"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="filechips"><span>m4a</span><span>MP3 320</span></div></div>
+      <div class="ftext"><h3>들은 그대로, 소장</h3>
+        <p>마음에 든 곡은 앱에 담아 오프라인으로 듣고, 파일(m4a · MP3 고음질)로도 꺼내 보관해요.</p></div>
+    </div>
+
+    <div class="andmore">
+      <span class="lab">그리고</span>
+      <span class="pill">차트 · 장르</span>
+      <span class="pill">비슷한 곡 이어 듣기</span>
+      <span class="pill">스포티파이 모드</span>
+      <span class="pill">미니 모드</span>
+      <span class="pill">홈 화면 위젯</span>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section class="install" id="install">
+  <div class="wrap">
+    <h2>받아서 바로 설치</h2>
+    <p class="sub">스토어가 아닌 파일로 설치해요. 처음 한 번만 '허용'하면 끝.</p>
+    <div class="taps">
+      <div class="tap"><div class="n">1</div><h4>파일 받기</h4><p>다운로드 버튼으로 DISCMAN.apk를 내려받아요.</p></div>
+      <div class="tap"><div class="n">2</div><h4>열어서 설치</h4><p>받은 파일을 누르고, '출처를 알 수 없는 앱'은 허용해 주세요.</p></div>
+      <div class="tap"><div class="n">3</div><h4>바로 재생</h4><p>열면 그대로 시작해요. 가입도, 로그인도 없이.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="get">
+  <div class="wrap">
+    <div class="cd"></div>
+    <h2>한 장 꺼내 올려 볼까요?</h2>
+    <a class="btn btn-holo btn-lg" href="https://github.com/jksinske/discman/releases/latest">▶ 다운로드</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">DISCMAN · 가까운 사람들과 조용히 나눠 듣는 앱. 링크는 아는 사람에게만.</div>
+</footer>
+
+<script>
+  const root=document.documentElement,t=document.getElementById('theme');
+  t.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';};
+  // vary equalizer bar start heights
+  document.querySelectorAll('.eq i').forEach((b,i)=>{b.style.height=(30+i*12)+'px';});
+</script>
+</body>
+</html>
