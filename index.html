@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DISCMAN</title>
+<script>
+  // 처음 그릴 때부터 맞는 언어 (깜빡임 없이): ?lang= → 고른 적 있는 값 → 브라우저 언어 (한국어가 아니면 영어)
+  (function(){
+    var q=new URLSearchParams(location.search).get('lang'), saved=null;
+    try{saved=localStorage.getItem('lang')}catch(e){}
+    var l=(q==='ko'||q==='en')?q:(saved==='ko'||saved==='en')?saved:((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');
+    document.documentElement.lang=l;
+  })();
+</script>
 <style>
   :root{
     --bg:#08090c; --bg2:#0e1014; --panel:#14161c; --panel2:#1b1e26;
@@ -38,7 +47,7 @@
   .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
   a{color:inherit;text-decoration:none}
 
-  .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font:inherit;
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font:inherit;white-space:nowrap;
     font-weight:700;border-radius:13px;padding:12px 20px;font-size:14px;transition:transform .15s,filter .2s,box-shadow .2s}
   .btn:hover{transform:translateY(-1px)}
   .btn-holo{background:var(--holo);color:#111318;
@@ -58,7 +67,7 @@
   .logo .cd::after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--bg)}
   .spacer{flex:1}
   .ver{font-size:11px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-  .tbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  .tbtn{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
     color:var(--ink);cursor:pointer;font-size:15px;display:grid;place-items:center;transition:transform .25s}
   .tbtn:hover{transform:rotate(-20deg)}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -174,6 +183,15 @@
   .final h2{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.02em;margin-bottom:26px}
   footer{border-top:1px solid var(--line2);padding:28px 0;text-align:center;color:var(--faint);font-size:13px}
 
+  /* 언어: 두 말을 나란히 적고 html lang 으로 하나만 보임 */
+  html[lang="ko"] .en, html[lang="en"] .ko{display:none}
+  html[lang="ko"] body{word-break:keep-all}
+  .lang{flex-shrink:0;display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+  .lang button{border:none;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-family:ui-monospace,"Consolas",monospace;
+    font-size:11px;font-weight:800;letter-spacing:.06em;height:28px;min-width:32px;padding:0 8px;border-radius:999px;transition:background .2s,color .2s}
+  .lang button:hover{color:var(--ink)}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
   @media(max-width:760px){
     .frow{grid-template-columns:1fr;gap:18px;margin:48px 0}
     .frow:nth-child(even) .fvis{order:0}
@@ -183,6 +201,19 @@
     .tap:last-child{border-bottom:none}
     .np{left:0}.keys{right:0}
     .ver{display:none}
+    .bar{gap:8px}
+    header .btn{flex-shrink:0;padding:10px 14px;font-size:13px}
+  }
+  @media(max-width:420px){
+    .logo{letter-spacing:.1em;flex-shrink:0}
+    header .wrap{padding:0 16px}
+    .bar{gap:6px}
+    header .btn{padding:10px 12px}
+    .lang button{min-width:30px;padding:0 7px}
+    h1{font-size:32px}
+  }
+  @media(max-width:350px){
+    .logo{font-size:12.5px;gap:7px;letter-spacing:.06em}
   }
 </style>
 </head>
@@ -192,23 +223,27 @@
   <div class="wrap bar">
     <div class="logo"><span class="cd"></span>DISCMAN</div>
     <div class="spacer"></div>
-    <span class="ver mono">3.0</span>
+    <span class="ver mono">3.7</span>
     <button class="tbtn" id="theme" aria-label="테마">◐</button>
-    <a class="btn btn-holo" href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk">다운로드</a>
+    <a class="btn btn-holo" href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk"><span class="ko">다운로드</span><span class="en">Download</span></a>
+    <div class="lang" role="group" aria-label="언어 · Language">
+      <button type="button" data-l="ko" aria-pressed="true" lang="ko" title="한국어">KO</button>
+      <button type="button" data-l="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
   </div>
 </header>
 
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="kicker">주머니 속 CD 플레이어</div>
-    <h1>앨범 커버가<br><span class="g">디스크</span>가 되어 돌아요</h1>
-    <p class="lead">금속 데크에 올려 놓으면 노래가 흘러요. 차트에서 꺼내 듣고, 비슷한 곡으로 이어 가고, 창밖 날씨가 화면에 내려요.</p>
+    <div class="kicker"><span class="ko">주머니 속 CD 플레이어</span><span class="en">A CD player in your pocket</span></div>
+    <h1><span class="ko">앨범 커버가<br><span class="g">디스크</span>가 되어 돌아요</span><span class="en">Album covers<br>spin as <span class="g">discs</span></span></h1>
+    <p class="lead"><span class="ko">금속 데크에 올려 놓으면 노래가 흘러요. 차트에서 꺼내 듣고, 비슷한 곡으로 이어 가고, 창밖 날씨가 화면에 내려요.</span><span class="en">Drop one on the metal deck and the music plays. Pick from the charts, keep going with similar songs, and let the weather outside fall across the screen.</span></p>
     <div class="cta">
-      <a class="btn btn-holo btn-lg" href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk">다운로드</a>
-      <a class="btn btn-ghost btn-lg" href="#install">설치 안내</a>
+      <a class="btn btn-holo btn-lg" href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk"><span class="ko">다운로드</span><span class="en">Download</span></a>
+      <a class="btn btn-ghost btn-lg" href="#install"><span class="ko">설치 안내</span><span class="en">How to install</span></a>
     </div>
-    <div class="meta mono">버전 3.0 · 2026.12.11 · Android 8.0+ · 약 10MB · 무료</div>
+    <div class="meta mono"><span class="ko">버전 3.7 · 2026.12.13 · Android 10+ · 약 10MB · 무료</span><span class="en">Version 3.7 · Dec 13, 2026 · Android 10+ · ~10MB · Free</span></div>
 
     <div class="stage">
       <div class="well"></div>
@@ -216,7 +251,7 @@
       <div class="label"></div>
       <div class="hole"></div>
       <div class="sheen"></div>
-      <div class="np"><div class="t mono">NOW PLAYING</div><div class="s">오늘의 플레이리스트</div></div>
+      <div class="np"><div class="t mono">NOW PLAYING</div><div class="s"><span class="ko">오늘의 플레이리스트</span><span class="en">Today's playlist</span></div></div>
       <div class="keys"><div class="key">◀◀</div><div class="key p">▶</div><div class="key">▶▶</div></div>
     </div>
     <div class="reflect"></div>
@@ -226,51 +261,52 @@
 <!-- ESSENTIALS -->
 <div class="wrap">
   <div class="ess">
-    <span class="pill"><span class="d"></span>무료</span>
-    <span class="pill"><span class="d"></span>광고 없음</span>
-    <span class="pill"><span class="d"></span>로그인 없음</span>
-    <span class="pill"><span class="d"></span>자동 업데이트</span>
-    <span class="pill"><span class="d"></span>오프라인 소장</span>
+    <span class="pill"><span class="d"></span><span class="ko">무료</span><span class="en">Free</span></span>
+    <span class="pill"><span class="d"></span><span class="ko">광고 없음</span><span class="en">No ads</span></span>
+    <span class="pill"><span class="d"></span><span class="ko">로그인 없음</span><span class="en">No sign-in</span></span>
+    <span class="pill"><span class="d"></span><span class="ko">자동 업데이트</span><span class="en">Auto-updates</span></span>
+    <span class="pill"><span class="d"></span><span class="ko">오프라인 소장</span><span class="en">Keep it offline</span></span>
   </div>
 </div>
 
 <!-- FEATURES -->
 <section class="feats">
   <div class="wrap">
-    <div class="lead2">디스크맨은 이렇게 들어요</div>
+    <div class="lead2"><span class="ko">디스크맨은 이렇게 들어요</span><span class="en">How you listen on DISCMAN</span></div>
 
     <div class="frow">
       <div class="fvis"><div class="vdisc"></div></div>
-      <div class="ftext"><h3>디스크가 진짜로 돌아요</h3>
-        <p>앨범 커버가 CD로 올라가 금속 데크 위에서 회전해요. 레버를 당기면 도는 속도가 바뀌고요.</p></div>
+      <div class="ftext"><h3><span class="ko">디스크가 진짜로 돌아요</span><span class="en">The disc really spins</span></h3>
+        <p><span class="ko">앨범 커버가 CD로 올라가 금속 데크 위에서 회전해요. 레버를 당기면 도는 속도가 바뀌고요.</span><span class="en">The album cover becomes a CD and turns on a metal deck. Pull the lever to change how fast it spins.</span></p></div>
     </div>
 
     <div class="frow">
       <div class="fvis"><div class="cases"><div class="case c1"></div><div class="case c2"></div><div class="case c3"></div><div class="case c4"></div></div></div>
-      <div class="ftext"><h3>네 가지 금속, 넘겨 보는 케이스</h3>
-        <p>블랙 · 실버 · 엠버 · 퍼플 — 테마마다 데크의 색과 질감이 달라요. 쥬얼 케이스를 넘기며 앨범을 골라요.</p></div>
+      <div class="ftext"><h3><span class="ko">네 가지 금속, 넘겨 보는 케이스</span><span class="en">Four metals, cases you flip through</span></h3>
+        <p><span class="ko">블랙 · 실버 · 엠버 · 퍼플 — 테마마다 데크의 색과 질감이 달라요. 쥬얼 케이스를 넘기며 앨범을 골라요.</span><span class="en">Black · Silver · Amber · Purple — each theme gives the deck its own color and texture. Flip through jewel cases to pick an album.</span></p></div>
     </div>
 
     <div class="frow">
       <div class="fvis"><div class="rainbox"><div class="cover"></div></div></div>
-      <div class="ftext"><h3>창밖 날씨가 화면 안으로</h3>
-        <p>비와 눈이 재생 화면 위로 내려요. 날씨 앱과 이으면 지금 하늘을 그대로 따라가요.</p></div>
+      <div class="ftext"><h3><span class="ko">창밖 날씨가 화면 안으로</span><span class="en">The weather comes inside</span></h3>
+        <p><span class="ko">비와 눈이 재생 화면 위로 내려요. 날씨 앱과 이으면 지금 하늘을 그대로 따라가요.</span><span class="en">Rain and snow fall over the player. Link a weather app and it follows the sky outside.</span></p></div>
     </div>
 
     <div class="frow">
       <div class="fvis"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="filechips"><span>m4a</span><span>MP3 320</span></div></div>
-      <div class="ftext"><h3>들은 그대로, 소장</h3>
-        <p>마음에 든 곡은 앱에 담아 오프라인으로 듣고, 파일(m4a · MP3 고음질)로도 꺼내 보관해요.</p></div>
+      <div class="ftext"><h3><span class="ko">들은 그대로, 소장</span><span class="en">Keep what you hear</span></h3>
+        <p><span class="ko">마음에 든 곡은 앱에 담아 오프라인으로 듣고, 파일(m4a · MP3 고음질)로도 꺼내 보관해요.</span><span class="en">Save the songs you love to play offline, or export them as files (m4a · high-quality MP3).</span></p></div>
     </div>
 
     <div class="andmore">
-      <span class="lab">그리고</span>
-      <span class="pill">차트 · 장르</span>
-      <span class="pill">비슷한 곡 이어 듣기</span>
-      <span class="pill">스포티파이 모드</span>
-      <span class="pill">미니 모드</span>
-      <span class="pill">홈 화면 위젯</span>
+      <span class="lab"><span class="ko">그리고</span><span class="en">Plus</span></span>
+      <span class="pill"><span class="ko">차트 · 장르</span><span class="en">Charts · Genres</span></span>
+      <span class="pill"><span class="ko">비슷한 곡 이어 듣기</span><span class="en">Similar songs, nonstop</span></span>
+      <span class="pill"><span class="ko">스포티파이 모드</span><span class="en">Spotify mode</span></span>
+      <span class="pill"><span class="ko">미니 모드</span><span class="en">Mini mode</span></span>
+      <span class="pill"><span class="ko">홈 화면 위젯</span><span class="en">Home screen widgets</span></span>
+      <span class="pill"><span class="ko">한국어 · English</span><span class="en">English · 한국어</span></span>
     </div>
   </div>
 </section>
@@ -278,12 +314,12 @@
 <!-- INSTALL -->
 <section class="install" id="install">
   <div class="wrap">
-    <h2>받아서 바로 설치</h2>
-    <p class="sub">스토어가 아닌 파일로 설치해요. 처음 한 번만 '허용'하면 끝.</p>
+    <h2><span class="ko">받아서 바로 설치</span><span class="en">Download and install</span></h2>
+    <p class="sub"><span class="ko">스토어가 아닌 파일로 설치해요. 처음 한 번만 '허용'하면 끝.</span><span class="en">It installs from a file, not a store. Just tap ‘Allow’ the first time.</span></p>
     <div class="taps">
-      <div class="tap"><div class="n">1</div><h4>파일 받기</h4><p>다운로드 버튼으로 DISCMAN.apk를 내려받아요.</p></div>
-      <div class="tap"><div class="n">2</div><h4>열어서 설치</h4><p>받은 파일을 누르고, '출처를 알 수 없는 앱'은 허용해 주세요.</p></div>
-      <div class="tap"><div class="n">3</div><h4>바로 재생</h4><p>열면 그대로 시작해요. 가입도, 로그인도 없이.</p></div>
+      <div class="tap"><div class="n">1</div><h4><span class="ko">파일 받기</span><span class="en">Get the file</span></h4><p><span class="ko">다운로드 버튼으로 DISCMAN.apk를 내려받아요.</span><span class="en">Tap Download to get DISCMAN.apk.</span></p></div>
+      <div class="tap"><div class="n">2</div><h4><span class="ko">열어서 설치</span><span class="en">Open and install</span></h4><p><span class="ko">받은 파일을 누르고, '출처를 알 수 없는 앱'은 허용해 주세요.</span><span class="en">Open the file and allow ‘Install unknown apps’ when asked.</span></p></div>
+      <div class="tap"><div class="n">3</div><h4><span class="ko">바로 재생</span><span class="en">Start playing</span></h4><p><span class="ko">열면 그대로 시작해요. 가입도, 로그인도 없이.</span><span class="en">Open it and you're ready. No sign-up, no sign-in.</span></p></div>
     </div>
   </div>
 </section>
@@ -292,18 +328,28 @@
 <section class="final" id="get">
   <div class="wrap">
     <div class="cd"></div>
-    <h2>한 장 꺼내 올려 볼까요?</h2>
-    <a class="btn btn-holo btn-lg" href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk">▶ 다운로드</a>
+    <h2><span class="ko">한 장 꺼내 올려 볼까요?</span><span class="en">Ready to put one on?</span></h2>
+    <a class="btn btn-holo btn-lg" href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk">▶ <span class="ko">다운로드</span><span class="en">Download</span></a>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">DISCMAN · 가까운 사람들과 조용히 나눠 듣는 앱. 링크는 아는 사람에게만.</div>
+  <div class="wrap"><span class="ko">DISCMAN · 가까운 사람들과 조용히 나눠 듣는 앱. 링크는 아는 사람에게만.</span><span class="en">DISCMAN · An app quietly shared among close friends. Please pass the link only to people you know.</span></div>
 </footer>
 
 <script>
   const root=document.documentElement,t=document.getElementById('theme');
   t.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';};
+  // 언어 바꾸기 (고른 값은 기억)
+  const langBtns=document.querySelectorAll('.lang button');
+  function setLang(l,save){
+    root.lang=l;
+    langBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false'));
+    t.setAttribute('aria-label',l==='ko'?'테마':'Theme');
+    if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+  }
+  langBtns.forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
+  setLang(root.lang==='en'?'en':'ko');
   // vary equalizer bar start heights
   document.querySelectorAll('.eq i').forEach((b,i)=>{b.style.height=(30+i*12)+'px';});
 </script>
