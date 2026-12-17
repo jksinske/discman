@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DISCMAN</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISCMAN — 주머니 속 CD 플레이어</title>
+<meta name="description" content="앨범 커버가 디스크가 되어 도는 음악 앱. 무료 · 광고 없음 · 로그인 없음.">
 <script>
   // 처음 그릴 때부터 맞는 언어 (깜빡임 없이): ?lang= → 고른 적 있는 값 → 브라우저 언어 (한국어가 아니면 영어)
   (function(){
@@ -13,356 +14,538 @@
     document.documentElement.lang=l;
   })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0..1&icon_names=album,arrow_downward,block,check_circle,desktop_windows,download,folder_open,graphic_eq,info,pause,person_off,play_arrow,sync,weather_snowy&display=block" rel="stylesheet">
+<style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.z-20{z-index:20}.order-last{order:9999}.mx-auto{margin-left:auto;margin-right:auto}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-28{height:7rem}.h-3\.5{height:.875rem}.h-5{height:1.25rem}.h-52{height:13rem}.h-8{height:2rem}.h-auto{height:auto}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-3\.5{width:.875rem}.w-5{width:1.25rem}.w-52{width:13rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-6xl{max-width:72rem}.max-w-prose{max-width:65ch}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.scroll-mt-16{scroll-margin-top:4rem}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-gutter-lg{gap:24px}.gap-gutter-md{gap:16px}.gap-gutter-sm{gap:8px}.gap-gutter-xs{gap:4px}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-light-outline-variant>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(228 225 230/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.text-balance{text-wrap:balance}.text-pretty{text-wrap:pretty}.rounded-full{border-radius:9999px}.rounded-sm{border-radius:4px}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-ink{--tw-border-opacity:1;border-color:rgb(24 24 27/var(--tw-border-opacity,1))}.border-light-outline{--tw-border-opacity:1;border-color:rgb(143 111 112/var(--tw-border-opacity,1))}.border-light-outline-variant{--tw-border-opacity:1;border-color:rgb(228 225 230/var(--tw-border-opacity,1))}.border-light-primary-container{--tw-border-opacity:1;border-color:rgb(190 18 60/var(--tw-border-opacity,1))}.border-light-primary-container\/40{border-color:rgba(190,18,60,.4)}.border-light-surface{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-light-surface-container-highest{--tw-border-opacity:1;border-color:rgb(228 225 230/var(--tw-border-opacity,1))}.border-light-surface\/60{border-color:hsla(0,0%,100%,.6)}.border-light-surface\/70{border-color:hsla(0,0%,100%,.7)}.border-light-surface\/80{border-color:hsla(0,0%,100%,.8)}.bg-deck-amber{--tw-bg-opacity:1;background-color:rgb(217 119 6/var(--tw-bg-opacity,1))}.bg-deck-black{--tw-bg-opacity:1;background-color:rgb(24 24 27/var(--tw-bg-opacity,1))}.bg-deck-purple{--tw-bg-opacity:1;background-color:rgb(124 58 237/var(--tw-bg-opacity,1))}.bg-deck-silver{--tw-bg-opacity:1;background-color:rgb(212 212 216/var(--tw-bg-opacity,1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(24 24 27/var(--tw-bg-opacity,1))}.bg-ink\/85{background-color:rgba(24,24,27,.85)}.bg-light-primary-container{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.bg-light-primary-container\/\[0\.04\]{background-color:rgba(190,18,60,.04)}.bg-light-surface{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-light-surface-container{--tw-bg-opacity:1;background-color:rgb(240 237 241/var(--tw-bg-opacity,1))}.bg-light-surface-container-low{--tw-bg-opacity:1;background-color:rgb(246 242 247/var(--tw-bg-opacity,1))}.bg-light-surface\/25{background-color:hsla(0,0%,100%,.25)}.bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-gradient-stops))}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-light-surface\/15{--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),hsla(0,0%,100%,.15) var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.p-\[2px\]{padding:2px}.p-gutter-md{padding:16px}.p-gutter-sm{padding:8px}.p-gutter-xs{padding:4px}.px-gutter-lg{padding-left:24px;padding-right:24px}.px-gutter-md{padding-left:16px;padding-right:16px}.px-gutter-sm{padding-left:8px;padding-right:8px}.py-\[2px\]{padding-top:2px;padding-bottom:2px}.py-gutter-md{padding-top:16px;padding-bottom:16px}.py-gutter-sm{padding-top:8px;padding-bottom:8px}.py-gutter-xl{padding-top:32px;padding-bottom:32px}.py-gutter-xs{padding-top:4px;padding-bottom:4px}.pt-gutter-md{padding-top:16px}.text-left{text-align:left}.font-body{font-family:Geist,Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif}.font-display,.font-headline{font-family:Outfit,Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif}.font-label{font-family:Geist,Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif}.font-title{font-family:Outfit,Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif}.text-body-md{font-size:15px;line-height:24px;letter-spacing:0;font-weight:400}.text-display-lg-mobile{font-size:32px;line-height:40px;letter-spacing:-.5px;font-weight:700}.text-headline-lg-mobile{font-size:24px;line-height:32px;letter-spacing:-.25px;font-weight:700}.text-label-lg{font-size:14px;line-height:20px;letter-spacing:0;font-weight:600}.text-label-sm{font-size:12px;line-height:16px;letter-spacing:.4px;font-weight:500}.text-title-lg{font-size:20px;line-height:28px;letter-spacing:0;font-weight:600}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-light-inverse-on-surface{--tw-text-opacity:1;color:rgb(243 240 244/var(--tw-text-opacity,1))}.text-light-on-primary{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-light-on-surface{--tw-text-opacity:1;color:rgb(27 27 30/var(--tw-text-opacity,1))}.text-light-on-surface-variant{--tw-text-opacity:1;color:rgb(91 64 65/var(--tw-text-opacity,1))}.text-light-primary{--tw-text-opacity:1;color:rgb(149 0 42/var(--tw-text-opacity,1))}.text-light-primary-container{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-light-tertiary{--tw-text-opacity:1;color:rgb(0 82 75/var(--tw-text-opacity,1))}.opacity-80{opacity:.8}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-state-change{transition-duration:.1s}.ease-state-change{transition-timing-function:ease-out}.hover\:border-ink:hover{--tw-border-opacity:1;border-color:rgb(24 24 27/var(--tw-border-opacity,1))}.hover\:border-light-primary-container:hover{--tw-border-opacity:1;border-color:rgb(190 18 60/var(--tw-border-opacity,1))}.hover\:border-light-surface:hover{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.hover\:bg-light-primary:hover{--tw-bg-opacity:1;background-color:rgb(149 0 42/var(--tw-bg-opacity,1))}.hover\:bg-light-surface-container-low:hover{--tw-bg-opacity:1;background-color:rgb(246 242 247/var(--tw-bg-opacity,1))}.hover\:text-light-on-surface:hover{--tw-text-opacity:1;color:rgb(27 27 30/var(--tw-text-opacity,1))}.hover\:text-light-primary:hover{--tw-text-opacity:1;color:rgb(149 0 42/var(--tw-text-opacity,1))}.focus-visible\:outline:focus-visible{outline-style:solid}.focus-visible\:outline-2:focus-visible{outline-width:2px}.focus-visible\:outline-offset-2:focus-visible{outline-offset:2px}.focus-visible\:outline-light-primary:focus-visible{outline-color:#95002a}.active\:translate-y-px:active{--tw-translate-y:1px}.active\:scale-95:active,.active\:translate-y-px:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.aria-pressed\:bg-ink[aria-pressed=true]{--tw-bg-opacity:1;background-color:rgb(24 24 27/var(--tw-bg-opacity,1))}.aria-pressed\:text-light-inverse-on-surface[aria-pressed=true]{--tw-text-opacity:1;color:rgb(243 240 244/var(--tw-text-opacity,1))}.aria-selected\:bg-ink[aria-selected=true]{--tw-bg-opacity:1;background-color:rgb(24 24 27/var(--tw-bg-opacity,1))}.aria-selected\:text-light-inverse-on-surface[aria-selected=true]{--tw-text-opacity:1;color:rgb(243 240 244/var(--tw-text-opacity,1))}@media (min-width:768px){.md\:inline{display:inline}.md\:inline-flex{display:inline-flex}.md\:hidden{display:none}.md\:h-10{height:2.5rem}.md\:h-14{height:3.5rem}.md\:h-16{height:4rem}.md\:h-20{height:5rem}.md\:h-3{height:.75rem}.md\:h-32{height:8rem}.md\:h-4{height:1rem}.md\:h-64{height:16rem}.md\:w-10{width:2.5rem}.md\:w-20{width:5rem}.md\:w-3{width:.75rem}.md\:w-4{width:1rem}.md\:w-64{width:16rem}.md\:w-8{width:2rem}.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:flex-wrap{flex-wrap:wrap}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:gap-gutter-lg{gap:24px}.md\:gap-gutter-md{gap:16px}.md\:gap-gutter-sm{gap:8px}.md\:gap-gutter-xl{gap:32px}.md\:gap-gutter-xs{gap:4px}.md\:self-start{align-self:flex-start}.md\:border-b{border-bottom-width:1px}.md\:border-light-outline-variant{--tw-border-opacity:1;border-color:rgb(228 225 230/var(--tw-border-opacity,1))}.md\:p-gutter-lg{padding:24px}.md\:p-gutter-md{padding:16px}.md\:px-gutter-lg{padding-left:24px;padding-right:24px}.md\:px-gutter-md{padding-left:16px;padding-right:16px}.md\:px-gutter-xl{padding-left:32px;padding-right:32px}.md\:py-gutter-lg{padding-top:24px;padding-bottom:24px}.md\:py-gutter-md{padding-top:16px;padding-bottom:16px}.md\:py-section{padding-top:64px;padding-bottom:64px}.md\:pb-gutter-lg{padding-bottom:24px}.md\:text-body-lg{font-size:17px;line-height:27px;letter-spacing:0;font-weight:400}.md\:text-display-lg{font-size:52px;line-height:60px;letter-spacing:-1px;font-weight:700}.md\:text-headline-lg{font-size:34px;line-height:42px;letter-spacing:-.5px;font-weight:700}}@media (min-width:1024px){.lg\:order-none{order:0}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:flex{display:flex}.lg\:grid{display:grid}.lg\:min-w-0{min-width:0}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-col{flex-direction:column}.lg\:items-start{align-items:flex-start}.lg\:gap-gutter-lg{gap:24px}.lg\:gap-gutter-xl{gap:32px}}</style>
 <style>
-  :root{
-    --bg:#08090c; --bg2:#0e1014; --panel:#14161c; --panel2:#1b1e26;
-    --ink:#f4f5f8; --muted:#99a0ab; --faint:#656b74;
-    --line:rgba(255,255,255,.085); --line2:rgba(255,255,255,.05);
-    --metalA:#2b2f38; --metalB:#13151a;
-    --shadow:0 30px 80px rgba(0,0,0,.6);
-    --glow:rgba(150,210,255,.22);
-    --holo:linear-gradient(118deg,#8fe6ff 0%,#c7b8ff 24%,#ffc2e8 46%,#ffe6a8 66%,#b8ffd9 86%,#8fe6ff 100%);
-    --disc:conic-gradient(from 210deg,#bfefff,#d7c6ff,#ffc9ea,#fff0c0,#c6ffe0,#bfefff,#e3c8ff,#bfefff);
-  }
-  html[data-theme="light"]{
-    --bg:#e7eaef; --bg2:#f2f4f7; --panel:#fbfcfe; --panel2:#eceff3;
-    --ink:#121419; --muted:#59606b; --faint:#8a909a;
-    --line:rgba(0,0,0,.09); --line2:rgba(0,0,0,.055);
-    --metalA:#f4f5f8; --metalB:#d7dbe2;
-    --shadow:0 26px 60px rgba(40,55,80,.16);
-    --glow:rgba(120,170,230,.3);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
+  .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;
+    white-space:nowrap;direction:ltr;vertical-align:middle;font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;
+    letter-spacing:normal;text-transform:none;word-wrap:normal;-webkit-font-smoothing:antialiased;font-feature-settings:'liga'}
+  [hidden]{display:none!important}
   html{scroll-behavior:smooth}
-  body{
-    background:
-      radial-gradient(1200px 700px at 50% -5%, var(--glow), transparent 60%),
-      var(--bg);
-    color:var(--ink);
-    font-family:"Pretendard","Pretendard Variable",-apple-system,"Segoe UI","Malgun Gothic",system-ui,sans-serif;
-    line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-    transition:background .3s,color .3s;
-  }
-  .mono{font-family:"SFMono-Regular",ui-monospace,"Consolas",monospace}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-  a{color:inherit;text-decoration:none}
-
-  .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font:inherit;white-space:nowrap;
-    font-weight:700;border-radius:13px;padding:12px 20px;font-size:14px;transition:transform .15s,filter .2s,box-shadow .2s}
-  .btn:hover{transform:translateY(-1px)}
-  .btn-holo{background:var(--holo);color:#111318;
-    box-shadow:0 8px 24px rgba(143,230,255,.28),inset 0 1px 0 rgba(255,255,255,.6)}
-  .btn-holo:hover{filter:brightness(1.05);box-shadow:0 12px 30px rgba(143,230,255,.38)}
-  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn-ghost:hover{background:var(--panel)}
-  .btn-lg{padding:16px 30px;font-size:15.5px;border-radius:15px}
-  .btn .wi{width:18px;height:18px;flex-shrink:0}
-  .meta + .meta{margin-top:6px}
-  .winnote{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7;margin:26px auto 0;max-width:640px}
-  .winnote b{color:var(--ink)}
-  .final .cta{margin-top:4px}
-
-  /* header */
-  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line2)}
-  .bar{display:flex;align-items:center;gap:13px;height:62px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;font-size:14px}
-  .logo .cd{width:20px;height:20px;border-radius:50%;background:var(--disc);animation:spin 7s linear infinite;
-    position:relative;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.3)}
-  .logo .cd::after{content:"";position:absolute;inset:40%;border-radius:50%;background:var(--bg)}
-  .spacer{flex:1}
-  .ver{font-size:11px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-  .tbtn{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
-    color:var(--ink);cursor:pointer;font-size:15px;display:grid;place-items:center;transition:transform .25s}
-  .tbtn:hover{transform:rotate(-20deg)}
-  @keyframes spin{to{transform:rotate(360deg)}}
-
-  /* hero */
-  .hero{text-align:center;padding:72px 0 30px;position:relative}
-  .kicker{font-size:12px;letter-spacing:.26em;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:22px}
-  h1{font-size:clamp(36px,6vw,66px);line-height:1.04;letter-spacing:-.03em;font-weight:860}
-  h1 .g{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{color:var(--muted);font-size:17px;margin:22px auto 30px;max-width:30em}
-  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .meta{margin-top:20px;font-size:12px;color:var(--faint);letter-spacing:.03em}
-
-  /* hero disc centerpiece */
-  .stage{position:relative;width:360px;max-width:92vw;margin:48px auto 0;aspect-ratio:1/1}
-  .well{position:absolute;inset:0;border-radius:50%;
-    background:linear-gradient(150deg,var(--metalA),var(--metalB));
-    box-shadow:var(--shadow),inset 0 2px 1px rgba(255,255,255,.14),inset 0 -8px 20px rgba(0,0,0,.45);
-    border:1px solid var(--line);padding:26px}
-  .disc{position:absolute;inset:26px;border-radius:50%;background:var(--disc);
-    animation:spin 11s linear infinite;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 8px 26px rgba(0,0,0,.4)}
-  .disc::before{content:"";position:absolute;inset:11%;border-radius:50%;
-    background:repeating-radial-gradient(circle at center,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);mix-blend-mode:screen}
-  .label{position:absolute;inset:36%;border-radius:50%;background:linear-gradient(160deg,#ff9ec4,#9a7bff);
-    box-shadow:inset 0 0 0 5px rgba(255,255,255,.16)}
-  .hole{position:absolute;inset:46.5%;border-radius:50%;background:var(--bg2);
-    box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 0 0 7px rgba(255,255,255,.07)}
-  .sheen{position:absolute;inset:26px;border-radius:50%;pointer-events:none;
-    background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.4) 50%,transparent 58%);animation:sheen 11s linear infinite}
-  @keyframes sheen{to{transform:rotate(-360deg)}}
-  .np{position:absolute;left:-14px;bottom:30px;background:color-mix(in srgb,var(--panel) 82%,transparent);
-    backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:11px 15px;text-align:left;
-    box-shadow:0 10px 30px rgba(0,0,0,.3)}
-  .np .t{font-size:9.5px;letter-spacing:.18em;color:var(--faint)}
-  .np .s{font-size:13.5px;font-weight:700;margin-top:3px}
-  .keys{position:absolute;right:-10px;bottom:26px;display:flex;gap:9px}
-  .key{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:13px;color:var(--ink);
-    background:linear-gradient(145deg,var(--metalA),var(--metalB));border:1px solid var(--line);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.3)}
-  .key.p{background:var(--holo);color:#111318;border:none}
-  .reflect{width:300px;max-width:80vw;height:60px;margin:14px auto 0;border-radius:50%;
-    background:radial-gradient(ellipse at center,var(--glow),transparent 70%);filter:blur(6px);opacity:.7}
-
-  /* essentials strip */
-  .ess{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px 0 30px}
-  .pill{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 15px;
-    display:inline-flex;align-items:center;gap:7px;background:var(--panel)}
-  .pill .d{width:6px;height:6px;border-radius:50%;background:var(--holo)}
-
-  /* feature rows */
-  .feats{padding:60px 0 30px}
-  .feats .lead2{text-align:center;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;margin-bottom:54px}
-  .frow{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin:40px 0}
-  .frow:nth-child(even) .fvis{order:2}
-  .ftext h3{font-size:clamp(20px,2.4vw,26px);letter-spacing:-.02em;margin-bottom:12px}
-  .ftext p{color:var(--muted);font-size:15.5px;max-width:26em}
-  .fvis{aspect-ratio:4/3;border-radius:22px;border:1px solid var(--line);overflow:hidden;position:relative;
-    background:linear-gradient(165deg,var(--panel),var(--panel2));display:grid;place-items:center}
-
-  .vdisc{width:150px;height:150px;border-radius:50%;background:var(--disc);animation:spin 9s linear infinite;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.35);position:relative}
-  .vdisc::after{content:"";position:absolute;inset:42%;border-radius:50%;background:var(--panel2);box-shadow:0 0 0 6px rgba(0,0,0,.18)}
-
-  .cases{display:flex;gap:-10px;position:relative;height:150px;align-items:center}
-  .case{width:96px;height:130px;border-radius:10px;margin-left:-34px;border:1px solid rgba(255,255,255,.25);
-    box-shadow:0 10px 22px rgba(0,0,0,.35);position:relative;overflow:hidden}
-  .case:first-child{margin-left:0}
-  .case::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.5),transparent 40%);opacity:.5}
-  .c1{background:linear-gradient(160deg,#3a3f49,#15171c)}
-  .c2{background:linear-gradient(160deg,#cfd4dd,#9aa1ac)}
-  .c3{background:linear-gradient(160deg,#ffe6a8,#d8b25a)}
-  .c4{background:linear-gradient(160deg,#c3a9ff,#7a5bd0)}
-
-  .rainbox{width:150px;height:150px;border-radius:18px;background:linear-gradient(170deg,#23303f,#121a24);
-    position:relative;overflow:hidden;border:1px solid var(--line)}
-  .rainbox::before{content:"";position:absolute;inset:0;
-    background:repeating-linear-gradient(74deg,rgba(180,220,255,.55) 0 1px,transparent 1px 9px);
-    animation:rain .7s linear infinite;opacity:.6}
-  @keyframes rain{to{transform:translateY(9px)}}
-  .rainbox .cover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:12px;
-    background:linear-gradient(160deg,#ff9ec4,#9a7bff);box-shadow:0 8px 18px rgba(0,0,0,.4)}
-
-  .eq{display:flex;align-items:flex-end;gap:7px;height:110px}
-  .eq i{width:11px;border-radius:5px;background:var(--holo);animation:eq 1.1s ease-in-out infinite}
-  .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}
-  .eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
-  @keyframes eq{0%,100%{height:28px}50%{height:100px}}
-  .filechips{position:absolute;bottom:20px;display:flex;gap:8px}
-  .filechips span{font-size:11px;font-weight:700;color:var(--ink);background:var(--panel2);border:1px solid var(--line);
-    border-radius:8px;padding:5px 10px}
-
-  .andmore{text-align:center;margin-top:46px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
-  .andmore .lab{color:var(--faint);font-size:13px;align-self:center;margin-right:4px}
-
-  /* install */
-  .install{padding:66px 0}
-  .install h2{text-align:center;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin-bottom:8px}
-  .install .sub{text-align:center;color:var(--muted);font-size:15px;margin-bottom:44px}
-  .taps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;
-    border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
-  .tap{padding:28px 24px;border-right:1px solid var(--line2);position:relative}
-  .tap:last-child{border-right:none}
-  .tap .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;
-    background:linear-gradient(145deg,var(--metalA),var(--metalB));border:1px solid var(--line);margin-bottom:14px;font-family:ui-monospace,monospace}
-  .tap h4{font-size:16px;margin-bottom:7px}
-  .tap p{color:var(--muted);font-size:14px}
-
-  /* final */
-  .final{text-align:center;padding:92px 0 40px}
-  .final .cd{width:64px;height:64px;border-radius:50%;background:var(--disc);margin:0 auto 24px;position:relative;
-    animation:spin 6s linear infinite;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-  .final .cd::after{content:"";position:absolute;inset:42%;border-radius:50%;background:var(--bg)}
-  .final h2{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.02em;margin-bottom:26px}
-  footer{border-top:1px solid var(--line2);padding:28px 0;text-align:center;color:var(--faint);font-size:13px}
+  @keyframes discSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .disc-spinning{animation:discSpin 6s linear infinite}
+  .disc-paused{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){.disc-spinning{animation:none}html{scroll-behavior:auto}}
 
   /* 언어: 두 말을 나란히 적고 html lang 으로 하나만 보임 */
   html[lang="ko"] .en, html[lang="en"] .ko{display:none}
   html[lang="ko"] body{word-break:keep-all}
-  .lang{flex-shrink:0;display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
-  .lang button{border:none;background:transparent;color:var(--muted);cursor:pointer;font:inherit;font-family:ui-monospace,"Consolas",monospace;
-    font-size:11px;font-weight:800;letter-spacing:.06em;height:28px;min-width:32px;padding:0 8px;border-radius:999px;transition:background .2s,color .2s}
-  .lang button:hover{color:var(--ink)}
-  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
-  @media(max-width:760px){
-    .frow{grid-template-columns:1fr;gap:18px;margin:48px 0}
-    .frow:nth-child(even) .fvis{order:0}
-    .fvis{aspect-ratio:16/10}
-    .taps{grid-template-columns:1fr}
-    .tap{border-right:none;border-bottom:1px solid var(--line2)}
-    .tap:last-child{border-bottom:none}
-    .np{left:0}.keys{right:0}
-    .ver{display:none}
-    .bar{gap:8px}
-    header .btn{flex-shrink:0;padding:10px 14px;font-size:13px}
-  }
-  @media(max-width:420px){
-    .logo{letter-spacing:.1em;flex-shrink:0}
-    header .wrap{padding:0 16px}
-    .bar{gap:6px}
-    header .btn{padding:10px 12px}
-    .lang button{min-width:30px;padding:0 7px}
-    h1{font-size:32px}
-  }
-  @media(max-width:350px){
-    .logo{font-size:12.5px;gap:7px;letter-spacing:.06em}
-  }
+  /* 데크: 금속 = 시안 그대로 평평한 색 · 미니멀 = 앱 미니멀 테마처럼 둥글고 부드럽게 떠 있는 판 (색은 아래 스크립트 MIN 표) */
+  #deck-chassis{transition:background-color .22s cubic-bezier(.2,0,0,1),color .22s,border-radius .22s,box-shadow .22s}
+  .dk-sw[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:2px}
+  #deck-chassis[data-mode="minimal"]{border-color:transparent;border-radius:24px;color:var(--m-ink);
+    background:linear-gradient(180deg,var(--m-bg1),var(--m-bg2));
+    box-shadow:0 1px 2px rgba(0,0,0,.05),8px 14px 30px var(--m-drop),inset 1px 1px 0 var(--m-hi)}
+  #deck-chassis[data-mode="minimal"] .dk-dot{background:var(--m-acc)}
+  #deck-chassis[data-mode="minimal"] .dk-platter{border-color:var(--m-c1);
+    box-shadow:-6px -6px 14px var(--m-lift),8px 10px 20px var(--m-sh)}
+  #deck-chassis[data-mode="minimal"] .dk-line{border-top-color:var(--m-line)}
+  #deck-chassis[data-mode="minimal"] .dk-speed{border-color:transparent;border-radius:9999px;padding-left:12px;padding-right:12px;
+    background:linear-gradient(135deg,var(--m-c0),var(--m-c1) 55%,var(--m-c2));box-shadow:-2px -2px 5px var(--m-lift),3px 3px 8px var(--m-sh)}
+  #deck-chassis[data-mode="minimal"] .dk-play{border-color:transparent;color:var(--m-on);
+    background:linear-gradient(135deg,var(--m-accA),var(--m-acc) 55%,var(--m-accB));box-shadow:-3px -3px 7px var(--m-lift),4px 6px 12px var(--m-sh)}
+  #deck-chassis[data-mode="minimal"] .dk-sw{border-color:transparent;box-shadow:-1.5px -1.5px 3px var(--m-lift),2px 2px 5px var(--m-sh)}
+  #deck-chassis[data-mode="minimal"] .dk-sw[aria-pressed="true"]{outline-color:var(--m-acc)}
 </style>
 </head>
-<body>
+<body class="bg-light-surface text-light-on-surface min-h-screen flex flex-col font-body">
 
-<header>
-  <div class="wrap bar">
-    <div class="logo"><span class="cd"></span>DISCMAN</div>
-    <div class="spacer"></div>
-    <span class="ver mono">4.2</span>
-    <button class="tbtn" id="theme" aria-label="테마">◐</button>
-    <a class="btn btn-holo" href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk"><span class="ko">다운로드</span><span class="en">Download</span></a>
-    <div class="lang" role="group" aria-label="언어 · Language">
-      <button type="button" data-l="ko" aria-pressed="true" lang="ko" title="한국어">KO</button>
-      <button type="button" data-l="en" aria-pressed="false" lang="en" title="English">EN</button>
+  <!-- 머리 -->
+  <header class="border-b border-light-outline-variant bg-light-surface sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl h-14 md:h-16 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <a href="#" class="inline-flex items-center gap-gutter-xs md:gap-gutter-sm">
+          <span class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-light-primary-container inline-block" aria-hidden="true"></span>
+          <span class="font-display text-title-lg text-light-on-surface tracking-tight">DISCMAN</span>
+        </a>
+        <span class="hidden md:inline font-label text-label-sm text-light-on-surface-variant border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs rounded-sm tabular-nums whitespace-nowrap">
+          ANDROID <span data-v="android">4.2</span> · WIN <span data-v="windows">1.2.10</span>
+        </span>
+      </div>
+
+      <nav class="flex items-center gap-gutter-sm md:gap-gutter-lg" aria-label="주요 메뉴">
+        <a href="#features" class="hidden md:inline font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap"><span class="ko">기능 안내</span><span class="en">Features</span></a>
+        <a href="#install" class="hidden md:inline font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change whitespace-nowrap"><span class="ko">설치 안내</span><span class="en">How to install</span></a>
+        <a href="#install" class="md:hidden font-label text-label-sm text-light-on-surface-variant px-gutter-sm py-gutter-xs border border-light-outline-variant rounded-sm whitespace-nowrap"><span class="ko">설치 안내</span><span class="en">Install</span></a>
+        <a href="#download" class="hidden md:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-primary-container text-light-on-primary rounded-sm border border-light-primary-container hover:bg-light-primary transition-colors duration-state-change shrink-0">
+          <span class="font-label text-label-lg whitespace-nowrap"><span class="ko">무료 다운로드</span><span class="en">Free download</span></span>
+        </a>
+        <div class="inline-flex shrink-0 border border-light-outline-variant rounded-sm bg-light-surface-container-low p-[2px]" role="group" aria-label="언어 · Language">
+          <button type="button" data-l="ko" aria-pressed="true" lang="ko" title="한국어" class="px-gutter-sm py-[2px] rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface aria-pressed:bg-ink aria-pressed:text-light-inverse-on-surface transition-colors duration-state-change">KO</button>
+          <button type="button" data-l="en" aria-pressed="false" lang="en" title="English" class="px-gutter-sm py-[2px] rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface aria-pressed:bg-ink aria-pressed:text-light-inverse-on-surface transition-colors duration-state-change">EN</button>
+        </div>
+      </nav>
     </div>
-  </div>
-</header>
+  </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="kicker"><span class="ko">주머니 속 CD 플레이어</span><span class="en">A CD player in your pocket</span></div>
-    <h1><span class="ko">앨범 커버가<br><span class="g">디스크</span>가 되어 돌아요</span><span class="en">Album covers<br>spin as <span class="g">discs</span></span></h1>
-    <p class="lead"><span class="ko">금속 데크에 올려 놓으면 노래가 흘러요. 차트에서 꺼내 듣고, 비슷한 곡으로 이어 가고, 창밖 날씨가 화면에 내려요.</span><span class="en">Drop one on the metal deck and the music plays. Pick from the charts, keep going with similar songs, and let the weather outside fall across the screen.</span></p>
-    <div class="cta">
-      <a class="btn btn-holo btn-lg" href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk"><span class="ko">Android 다운로드</span><span class="en">Download for Android</span></a>
-      <a class="btn btn-ghost btn-lg" href="https://github.com/jksinske/discman/releases/download/pc/DISCMAN-Setup.exe"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20.5h8M12 16.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ko">Windows 다운로드</span><span class="en">Download for Windows</span></a>
-      <a class="btn btn-ghost btn-lg" href="#install"><span class="ko">설치 안내</span><span class="en">How to install</span></a>
+  <main class="flex-1">
+
+    <!-- 첫 화면: 왼쪽 글·받기·사양 · 오른쪽 데크 (모바일은 글 → 받기 → 사양 → 데크 → 칩) -->
+    <section id="download" class="border-b border-light-outline-variant scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section flex flex-col gap-gutter-lg lg:grid lg:grid-cols-12 lg:gap-gutter-xl lg:items-start">
+
+        <div class="contents lg:flex lg:col-span-7 lg:flex-col lg:gap-gutter-lg lg:min-w-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider"><span class="ko">주머니 속 CD 플레이어</span><span class="en">A CD player in your pocket</span></span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              <span class="ko">앨범 커버가<br><span class="text-light-primary-container">디스크</span>가 되어 돌아요</span><span class="en">Album covers<br>spin as <span class="text-light-primary-container">discs</span></span>
+            </h1>
+            <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              <span class="ko">금속 데크에 올려 놓으면 노래가 흘러요. 차트에서 꺼내 듣고, 비슷한 곡으로 이어 가고, 창밖 날씨가 화면에 내려요.</span><span class="en">Drop one on the metal deck and the music plays. Pick from the charts, keep going with similar songs, and let the weather outside fall across the screen.</span>
+            </p>
+          </div>
+
+          <!-- 받기 -->
+          <div class="flex flex-col md:flex-row md:flex-wrap md:items-center gap-gutter-sm md:gap-gutter-md">
+            <a href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk" data-tab="android" class="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary-container text-light-on-primary rounded-sm border border-light-primary-container hover:bg-light-primary active:translate-y-px transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+              <span class="font-label text-label-lg"><span class="ko">Android 다운로드</span><span class="en">Download for Android</span></span>
+            </a>
+            <a href="https://github.com/jksinske/discman/releases/download/pc/DISCMAN-Setup.exe" data-tab="windows" class="w-full md:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-surface text-light-on-surface rounded-sm border border-light-outline-variant hover:border-ink hover:bg-light-surface-container-low active:translate-y-px transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">desktop_windows</span>
+              <span class="font-label text-label-lg"><span class="ko">Windows 다운로드</span><span class="en">Download for Windows</span></span>
+            </a>
+            <a href="#install" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span><span class="ko">설치 안내</span><span class="en">How to install</span></span>
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_downward</span>
+            </a>
+          </div>
+
+          <!-- 갤럭시 알림 (갤럭시는 자동 차단 끄기 · 검사 없이 설치를 꼭 거쳐야 함) -->
+          <a href="#install" data-tab="galaxy" class="flex items-start gap-gutter-sm px-gutter-md py-gutter-sm border border-light-primary-container/40 bg-light-primary-container/[0.04] rounded-sm text-light-on-surface hover:border-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-light-primary-container shrink-0" aria-hidden="true">info</span>
+            <span class="font-body text-body-md"><span class="ko"><b class="font-semibold">갤럭시는 설치 방법이 달라요.</b> 먼저 ‘자동 차단’을 끄고, 설치할 때 ‘검사 없이 설치’를 눌러 주세요. <span class="font-semibold text-light-primary-container whitespace-nowrap">갤럭시 설치 안내 →</span></span><span class="en"><b class="font-semibold">Galaxy phones install differently.</b> Turn off ‘Auto Blocker’ first, then choose ‘Install without scanning’. <span class="font-semibold text-light-primary-container whitespace-nowrap">Galaxy guide →</span></span></span>
+          </a>
+
+          <!-- 사양 (버전은 여기가 원본: 위 작은 표·맨 아래 줄은 스크립트가 여기서 따라감) -->
+          <div class="border border-light-outline-variant rounded-sm bg-light-surface-container-low divide-y divide-light-outline-variant">
+            <div class="px-gutter-md py-gutter-sm flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-gutter-xs md:gap-gutter-md" data-spec="android">
+              <span class="font-label text-label-sm text-light-on-surface">ANDROID</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums"><span class="ko">버전 4.2 · 2026.12.16 · Android 10+ · 약 11MB · 무료</span><span class="en">Version 4.2 · Dec 16, 2026 · Android 10+ · ~11MB · Free</span></span>
+            </div>
+            <div class="px-gutter-md py-gutter-sm flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-gutter-xs md:gap-gutter-md" data-spec="windows">
+              <span class="font-label text-label-sm text-light-on-surface">WINDOWS</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums"><span class="ko">Windows 판 1.2.10 · Windows 10·11 (64비트) · 약 143MB · 무료</span><span class="en">Windows 1.2.10 · Windows 10/11 (64-bit) · ~143MB · Free</span></span>
+            </div>
+          </div>
+
+          <!-- 칩 (모바일에선 데크 아래) -->
+          <div class="order-last lg:order-none flex flex-wrap items-center gap-gutter-xs md:gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface text-light-on-surface border border-light-outline-variant rounded-sm">
+              <span class="material-symbols-outlined text-label-lg text-light-primary-container" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-sm"><span class="ko">무료</span><span class="en">Free</span></span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface text-light-on-surface border border-light-outline-variant rounded-sm">
+              <span class="material-symbols-outlined text-label-lg text-light-primary-container" aria-hidden="true">block</span>
+              <span class="font-label text-label-sm"><span class="ko">광고 없음</span><span class="en">No ads</span></span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface text-light-on-surface border border-light-outline-variant rounded-sm">
+              <span class="material-symbols-outlined text-label-lg text-light-primary-container" aria-hidden="true">person_off</span>
+              <span class="font-label text-label-sm"><span class="ko">로그인 없음</span><span class="en">No sign-in</span></span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface text-light-on-surface border border-light-outline-variant rounded-sm">
+              <span class="material-symbols-outlined text-label-lg text-light-primary-container" aria-hidden="true">sync</span>
+              <span class="font-label text-label-sm"><span class="ko">자동 업데이트</span><span class="en">Auto-updates</span></span>
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface text-light-on-surface border border-light-outline-variant rounded-sm">
+              <span class="material-symbols-outlined text-label-lg text-light-primary-container" aria-hidden="true">folder_open</span>
+              <span class="font-label text-label-sm"><span class="ko">오프라인 소장</span><span class="en">Keep it offline</span></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 데크 -->
+        <div class="lg:col-span-5 min-w-0 flex flex-col gap-gutter-sm">
+          <!-- 금속 · 미니멀 고르기 (앱 설정의 두 모드) -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Deck mode</span>
+            <div class="inline-flex border border-light-outline-variant rounded-sm bg-light-surface-container-low p-gutter-xs" role="group" data-ko="데크 모드" data-en="Deck mode" aria-label="데크 모드">
+              <button type="button" data-mode="metal" aria-pressed="true" class="px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface aria-pressed:bg-ink aria-pressed:text-light-inverse-on-surface transition-colors duration-state-change"><span class="ko">금속</span><span class="en">Metal</span></button>
+              <button type="button" data-mode="minimal" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface aria-pressed:bg-ink aria-pressed:text-light-inverse-on-surface transition-colors duration-state-change"><span class="ko">미니멀</span><span class="en">Minimal</span></button>
+            </div>
+          </div>
+
+          <div id="deck-chassis" data-mode="metal" data-theme="black" class="border border-ink rounded-sm bg-deck-black text-light-inverse-on-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md md:gap-gutter-lg">
+            <!-- 상태 + 색 고르기 -->
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="dk-dot w-2 h-2 rounded-full bg-light-primary-container inline-block" aria-hidden="true"></span>
+                <span id="deck-status-label" class="font-label text-label-sm tracking-wider uppercase tabular-nums">PLAYING · 1.0X</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs" role="group" data-group="metal" data-ko="데크 금속 색상 선택" data-en="Metal deck color" aria-label="데크 금속 색상 선택">
+                <button type="button" class="dk-sw w-5 h-5 rounded-full bg-deck-black border border-light-surface cursor-pointer" data-mode="metal" data-theme="black" aria-pressed="true" data-ko="블랙 데크" data-en="Black deck" aria-label="블랙 데크"></button>
+                <button type="button" class="dk-sw w-5 h-5 rounded-full bg-deck-silver border border-ink cursor-pointer" data-mode="metal" data-theme="silver" aria-pressed="false" data-ko="실버 데크" data-en="Silver deck" aria-label="실버 데크"></button>
+                <button type="button" class="dk-sw w-5 h-5 rounded-full bg-deck-amber border border-light-surface cursor-pointer" data-mode="metal" data-theme="amber" aria-pressed="false" data-ko="엠버 데크" data-en="Amber deck" aria-label="엠버 데크"></button>
+                <button type="button" class="dk-sw w-5 h-5 rounded-full bg-deck-purple border border-light-surface cursor-pointer" data-mode="metal" data-theme="purple" aria-pressed="false" data-ko="퍼플 데크" data-en="Purple deck" aria-label="퍼플 데크"></button>
+              </div>
+              <div class="flex items-center gap-gutter-xs" role="group" data-group="minimal" data-ko="미니멀 색상 선택" data-en="Minimal deck color" aria-label="미니멀 색상 선택" hidden>
+                <button type="button" class="dk-sw w-5 h-5 rounded-full cursor-pointer" style="background:radial-gradient(circle,#8052F2 0 36%,#F0EFF8 40%)" data-mode="minimal" data-theme="purple" aria-pressed="false" data-ko="미니멀 퍼플" data-en="Minimal purple" aria-label="미니멀 퍼플"></button>
+                <button type="button" class="dk-sw w-5 h-5 rounded-full cursor-pointer" style="background:radial-gradient(circle,#FF941E 0 36%,#F6EEE6 40%)" data-mode="minimal" data-theme="orange" aria-pressed="false" data-ko="미니멀 오렌지" data-en="Minimal orange" aria-label="미니멀 오렌지"></button>
+                <button type="button" class="dk-sw w-5 h-5 rounded-full cursor-pointer" style="background:radial-gradient(circle,#20B9F5 0 36%,#253650 40%)" data-mode="minimal" data-theme="blue" aria-pressed="false" data-ko="미니멀 블루" data-en="Minimal blue" aria-label="미니멀 블루"></button>
+                <button type="button" class="dk-sw w-5 h-5 rounded-full cursor-pointer" style="background:radial-gradient(circle,#E34BE8 0 36%,#F7EFF8 40%)" data-mode="minimal" data-theme="pink" aria-pressed="false" data-ko="미니멀 핑크" data-en="Minimal pink" aria-label="미니멀 핑크"></button>
+              </div>
+            </div>
+
+            <!-- 도는 CD (그림은 직접 그린 앨범 커버) -->
+            <div class="py-gutter-sm md:py-gutter-md flex items-center justify-center">
+              <div class="dk-platter relative w-52 h-52 md:w-64 md:h-64 rounded-full border-4 border-light-surface-container-highest overflow-hidden flex items-center justify-center bg-light-surface-container">
+                <div id="cd-disc" class="absolute inset-0 rounded-full disc-spinning" role="img" data-ko="오늘의 플레이리스트 앨범 커버 디스크" data-en="Album cover disc for today's playlist" aria-label="오늘의 플레이리스트 앨범 커버 디스크">
+                  <svg viewBox="0 0 200 200" class="w-full h-full block" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                      <linearGradient id="cv-sky" x1="0" y1="0" x2="0.35" y2="1">
+                        <stop offset="0" stop-color="#2A0B3B"/>
+                        <stop offset="0.42" stop-color="#8E1446"/>
+                        <stop offset="0.7" stop-color="#E2553F"/>
+                        <stop offset="1" stop-color="#FFB27A"/>
+                      </linearGradient>
+                      <radialGradient id="cv-sun" cx="0.5" cy="0.45" r="0.55">
+                        <stop offset="0" stop-color="#FFF4DC"/>
+                        <stop offset="0.6" stop-color="#FFD39A"/>
+                        <stop offset="1" stop-color="#FF9F62"/>
+                      </radialGradient>
+                      <clipPath id="cv-sunclip"><circle cx="128" cy="78" r="44"/></clipPath>
+                    </defs>
+                    <rect width="200" height="200" fill="url(#cv-sky)"/>
+                    <circle cx="128" cy="78" r="44" fill="url(#cv-sun)"/>
+                    <g clip-path="url(#cv-sunclip)" fill="#B42245" opacity="0.55">
+                      <rect x="70" y="92" width="120" height="4"/>
+                      <rect x="70" y="102" width="120" height="6"/>
+                      <rect x="70" y="113" width="120" height="8"/>
+                    </g>
+                    <path d="M0 132 C 38 112 70 138 104 126 S 168 104 200 118 L200 200 L0 200Z" fill="#3B0D3A" opacity="0.85"/>
+                    <path d="M0 158 C 46 140 92 170 138 152 S 186 140 200 146 L200 200 L0 200Z" fill="#18181B" opacity="0.9"/>
+                    <circle cx="44" cy="40" r="1.6" fill="#FFE9D2" opacity="0.8"/>
+                    <circle cx="70" cy="22" r="1.1" fill="#FFE9D2" opacity="0.6"/>
+                    <circle cx="26" cy="74" r="1.2" fill="#FFE9D2" opacity="0.55"/>
+                  </svg>
+                </div>
+                <div class="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-light-surface/15 to-transparent"></div>
+                <div class="pointer-events-none absolute w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-light-surface/70 bg-light-surface/25 flex items-center justify-center">
+                  <div class="w-8 h-8 md:w-10 md:h-10 rounded-full border border-light-surface/80 bg-ink/85 flex items-center justify-center">
+                    <span class="w-3.5 h-3.5 md:w-4 md:h-4 rounded-full border border-light-surface/60 bg-ink"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 지금 재생 + 빠르기 · 재생 -->
+            <div class="dk-line border-t border-light-outline pt-gutter-md flex items-center justify-between gap-gutter-sm md:gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span class="font-label text-label-sm opacity-80">NOW PLAYING</span>
+                <span class="font-title text-title-lg"><span class="ko">오늘의 플레이리스트</span><span class="en">Today's playlist</span></span>
+                <span class="font-label text-label-sm opacity-80 tabular-nums">01:42 / 03:54</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs md:gap-gutter-sm shrink-0">
+                <button type="button" id="speed-btn" data-ko="도는 빠르기" data-en="Spin speed" aria-label="도는 빠르기" class="dk-speed px-gutter-sm py-gutter-xs rounded-sm border border-light-outline font-label text-label-sm tabular-nums hover:border-light-surface transition-colors duration-state-change">
+                  <span id="speed-btn-label">1.0x</span>
+                </button>
+                <button type="button" id="play-toggle-btn" data-ko="재생 또는 일시정지" data-en="Play or pause" aria-label="재생 또는 일시정지" class="dk-play inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary border border-light-primary-container hover:bg-light-primary active:scale-95 transition-transform duration-state-change ease-state-change">
+                  <span id="play-toggle-icon" class="material-symbols-outlined text-title-lg" style="font-variation-settings:'FILL' 1">pause</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 기능 -->
+    <section id="features" class="border-b border-light-outline-variant bg-light-surface-container-low scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
+        <div class="flex items-end justify-between gap-gutter-lg md:border-b md:border-light-outline-variant md:pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-primary">CORE EXPERIENCE</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface"><span class="ko">디스크맨은 이렇게 들어요</span><span class="en">How you listen on DISCMAN</span></h2>
+          </div>
+          <span class="hidden md:inline font-label text-label-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">04 HARDWARE &amp; AUDIO FEATURES</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg items-stretch">
+          <article class="h-full bg-light-surface border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm h-28 md:h-32 flex items-center justify-center">
+              <span class="material-symbols-outlined text-display-lg-mobile md:text-display-lg text-light-primary-container" aria-hidden="true">album</span>
+            </div>
+            <header class="flex flex-col gap-gutter-sm md:gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">01 / ROTATING DISC</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">디스크가 진짜로 돌아요</span><span class="en">The disc really spins</span></h3>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty"><span class="ko">앨범 커버가 CD로 올라가 금속 데크 위에서 회전해요. 레버를 당기면 도는 속도가 바뀌고요.</span><span class="en">The album cover becomes a CD and turns on a metal deck. Pull the lever to change how fast it spins.</span></p>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm h-28 md:h-32 flex items-center justify-center gap-gutter-xs px-gutter-md">
+              <span class="w-7 h-12 md:w-8 md:h-14 rounded-sm bg-deck-black border border-ink"></span>
+              <span class="w-7 h-12 md:w-8 md:h-14 rounded-sm bg-deck-silver border border-light-outline-variant"></span>
+              <span class="w-7 h-12 md:w-8 md:h-14 rounded-sm bg-deck-amber border border-light-outline-variant"></span>
+              <span class="w-7 h-12 md:w-8 md:h-14 rounded-sm bg-deck-purple border border-light-outline-variant"></span>
+            </div>
+            <header class="flex flex-col gap-gutter-sm md:gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">02 / JEWEL CASE</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">네 가지 금속, 넘겨 보는 케이스</span><span class="en">Four metals, cases you flip through</span></h3>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty"><span class="ko">블랙 · 실버 · 엠버 · 퍼플 — 테마마다 데크의 색과 질감이 달라요. 쥬얼 케이스를 넘기며 앨범을 골라요.</span><span class="en">Black · Silver · Amber · Purple — each theme gives the deck its own color and texture. Flip through jewel cases to pick an album.</span></p>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm h-28 md:h-32 flex items-center justify-center">
+              <span class="material-symbols-outlined text-display-lg-mobile md:text-display-lg text-light-tertiary" aria-hidden="true">weather_snowy</span>
+            </div>
+            <header class="flex flex-col gap-gutter-sm md:gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">03 / LIVE WEATHER</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">창밖 날씨가 화면 안으로</span><span class="en">The weather comes inside</span></h3>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty"><span class="ko">비와 눈이 재생 화면 위로 내려요. 날씨 앱과 이으면 지금 하늘을 그대로 따라가요.</span><span class="en">Rain and snow fall over the player. Link a weather app and it follows the sky outside.</span></p>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-outline-variant rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm md:gap-gutter-md">
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm h-28 md:h-32 flex flex-col items-center justify-center gap-gutter-xs md:gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-lg-mobile md:text-headline-lg text-light-on-surface" aria-hidden="true">graphic_eq</span>
+              <span class="font-label text-label-sm px-gutter-sm py-gutter-xs border border-light-outline-variant bg-light-surface rounded-sm text-light-on-surface">m4a · MP3 320</span>
+            </div>
+            <header class="flex flex-col gap-gutter-sm md:gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">04 / OFFLINE ARCHIVE</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">들은 그대로, 소장</span><span class="en">Keep what you hear</span></h3>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty"><span class="ko">마음에 든 곡은 앱에 담아 오프라인으로 듣고, 파일(m4a · MP3 고음질)로도 꺼내 보관해요.</span><span class="en">Save the songs you love to play offline, or export them as files (m4a · high-quality MP3).</span></p>
+          </article>
+        </div>
+
+        <!-- 그리고 -->
+        <div class="border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-between gap-gutter-sm md:gap-gutter-md">
+          <span class="font-label text-label-sm text-light-on-surface-variant"><span class="ko">그리고</span><span class="en">Plus</span></span>
+          <div class="flex flex-wrap items-center gap-gutter-xs md:gap-gutter-sm">
+            <span class="px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface"><span class="ko">차트 · 장르</span><span class="en">Charts · Genres</span></span>
+            <span class="px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface"><span class="ko">비슷한 곡 이어 듣기</span><span class="en">Similar songs, nonstop</span></span>
+            <span class="px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface"><span class="ko">스포티파이 모드</span><span class="en">Spotify mode</span></span>
+            <span class="px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface"><span class="ko">미니멀 테마</span><span class="en">Minimal themes</span></span>
+            <span class="px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface"><span class="ko">미니 모드</span><span class="en">Mini mode</span></span>
+            <span class="px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface"><span class="ko">홈 화면 위젯</span><span class="en">Home screen widgets</span></span>
+            <span class="px-gutter-sm md:px-gutter-md py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-sm font-label text-label-sm text-light-on-surface"><span class="ko">한국어 · English</span><span class="en">English · 한국어</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 설치 안내 -->
+    <section id="install" class="bg-light-surface scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl md:py-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary">DIRECT INSTALL</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface"><span class="ko">받아서 바로 설치</span><span class="en">Download and install</span></h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-balance"><span class="ko">스토어가 아닌 파일로 설치해요. 처음 한 번만 '허용'하면 끝.</span><span class="en">It installs from a file, not a store. Just tap ‘Allow’ the first time.</span></p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md md:gap-gutter-lg">
+          <div role="tablist" data-ko="설치 플랫폼 선택" data-en="Choose a platform" aria-label="설치 플랫폼 선택" class="grid grid-cols-3 md:inline-flex md:self-start border border-light-outline-variant rounded-sm bg-light-surface-container-low p-gutter-xs">
+            <button role="tab" id="tab-android" aria-selected="true" aria-controls="panel-android" tabindex="0" data-tab="android" class="px-gutter-sm md:px-gutter-lg py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface aria-selected:bg-ink aria-selected:text-light-inverse-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg whitespace-nowrap">Android<span class="hidden md:inline"> (.apk)</span></span>
+            </button>
+            <button role="tab" id="tab-galaxy" aria-selected="false" aria-controls="panel-galaxy" tabindex="-1" data-tab="galaxy" class="px-gutter-sm md:px-gutter-lg py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface aria-selected:bg-ink aria-selected:text-light-inverse-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg whitespace-nowrap"><span class="ko">갤럭시</span><span class="en">Galaxy</span></span>
+            </button>
+            <button role="tab" id="tab-windows" aria-selected="false" aria-controls="panel-windows" tabindex="-1" data-tab="windows" class="px-gutter-sm md:px-gutter-lg py-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-on-surface aria-selected:bg-ink aria-selected:text-light-inverse-on-surface transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg whitespace-nowrap">Windows<span class="hidden md:inline"> (.exe)</span></span>
+            </button>
+          </div>
+
+          <div role="tabpanel" id="panel-android" aria-labelledby="tab-android" tabindex="0" class="flex flex-col gap-gutter-sm md:gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm md:gap-gutter-lg items-stretch">
+            <article class="h-full border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">STEP 01</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">파일 받기</span><span class="en">Get the file</span></h3>
+              <p class="font-body text-body-md text-light-on-surface-variant"><span class="ko">다운로드 버튼으로 DISCMAN.apk를 내려받아요.</span><span class="en">Tap Download to get DISCMAN.apk.</span></p>
+            </article>
+            <article class="h-full border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">STEP 02</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">열어서 설치</span><span class="en">Open and install</span></h3>
+              <p class="font-body text-body-md text-light-on-surface-variant"><span class="ko">받은 파일을 누르고, '출처를 알 수 없는 앱'은 허용해 주세요.</span><span class="en">Open the file and allow ‘Install unknown apps’ when asked.</span></p>
+            </article>
+            <article class="h-full border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">STEP 03</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">바로 재생</span><span class="en">Start playing</span></h3>
+              <p class="font-body text-body-md text-light-on-surface-variant"><span class="ko">열면 그대로 시작해요. 가입도, 로그인도 없이.</span><span class="en">Open it and you're ready. No sign-up, no sign-in.</span></p>
+            </article>
+          </div>
+            <button type="button" data-tab="galaxy" class="self-start inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary-container hover:text-light-primary transition-colors duration-state-change text-left">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">info</span>
+              <span><span class="ko">갤럭시 휴대폰이라면 ‘갤럭시’ 순서대로 해 주세요 →</span><span class="en">On a Galaxy phone, follow the ‘Galaxy’ steps →</span></span>
+            </button>
+          </div>
+
+          <!-- 갤럭시: 자동 차단 끄기 → 출처를 알 수 없는 앱 허용 → 검사 없이 설치 (사용자 안내 그림 2026-12-17, 꼭 거쳐야 함) -->
+          <div role="tabpanel" id="panel-galaxy" aria-labelledby="tab-galaxy" tabindex="0" hidden class="flex flex-col gap-gutter-sm md:gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm md:gap-gutter-lg items-stretch">
+              <article class="h-full border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-primary tabular-nums">STEP 01</span>
+                <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">자동 차단 끄기</span><span class="en">Turn off Auto Blocker</span></h3>
+                <p class="font-body text-body-md text-light-on-surface-variant"><span class="ko">보안 기능이 밖에서 받은 앱 설치를 막지 않도록 꺼 주세요.</span><span class="en">So the phone’s security doesn’t block apps installed from outside a store.</span></p>
+                <span class="mt-auto font-label text-label-sm text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded-sm px-gutter-sm py-gutter-xs"><span class="ko">설정 › 보안 및 개인정보 보호 › 자동 차단 › 끄기</span><span class="en">Settings › Security and privacy › Auto Blocker › Off</span></span>
+              </article>
+              <article class="h-full border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-primary tabular-nums">STEP 02</span>
+                <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">출처를 알 수 없는 앱 허용</span><span class="en">Allow unknown apps</span></h3>
+                <p class="font-body text-body-md text-light-on-surface-variant"><span class="ko">파일을 여는 앱(내 파일 또는 쓰는 브라우저)에 설치 권한을 주세요.</span><span class="en">Let the app that opens the file (My Files or your browser) install apps.</span></p>
+                <span class="mt-auto font-label text-label-sm text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded-sm px-gutter-sm py-gutter-xs"><span class="ko">보안 및 개인정보 보호 › 기타 보안 설정 › 출처를 알 수 없는 앱 설치 › 내 파일 › ‘이 출처의 앱 허용’ 켜기</span><span class="en">Security and privacy › More security settings › Install unknown apps › My Files › ‘Allow from this source’ on</span></span>
+              </article>
+              <article class="h-full border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-primary tabular-nums">STEP 03</span>
+                <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">검사 없이 설치</span><span class="en">Install without scanning</span></h3>
+                <p class="font-body text-body-md text-light-on-surface-variant"><span class="ko">DISCMAN.apk를 열면 Play 프로텍트 창이 떠요. ‘세부정보 더보기’ → ‘검사 없이 설치’를 누르고 지문으로 인증하면 설치돼요.</span><span class="en">Open DISCMAN.apk and Play Protect appears. Tap ‘More details’ → ‘Install without scanning’, then confirm with your fingerprint.</span></p>
+                <span class="mt-auto font-label text-label-sm text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded-sm px-gutter-sm py-gutter-xs"><span class="ko">세부정보 더보기 › 검사 없이 설치 › 지문 인증</span><span class="en">More details › Install without scanning › Fingerprint</span></span>
+              </article>
+            </div>
+            <figure class="border border-light-outline-variant rounded-sm bg-light-surface-container-low p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-sm">
+              <a href="galaxy-install.webp" target="_blank" rel="noopener" class="block">
+                <img src="galaxy-install.webp" width="1536" height="1024" loading="lazy" decoding="async" class="w-full h-auto rounded-sm"
+                  alt="갤럭시 APK 설치 순서 그림: 자동 차단 끄기, 출처를 알 수 없는 앱 허용, 세부정보 더보기, 검사 없이 설치, 지문 인증"
+                  data-ko="갤럭시 APK 설치 순서 그림: 자동 차단 끄기, 출처를 알 수 없는 앱 허용, 세부정보 더보기, 검사 없이 설치, 지문 인증"
+                  data-en="Galaxy APK install guide picture: turn off Auto Blocker, allow unknown apps, More details, Install without scanning, fingerprint">
+              </a>
+              <figcaption class="font-label text-label-sm text-light-on-surface-variant"><span class="ko">그림으로 보기 · 누르면 크게 열려요</span><span class="en">Picture guide (in Korean) · tap to enlarge</span></figcaption>
+            </figure>
+          </div>
+
+          <div role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0" hidden class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm md:gap-gutter-lg items-stretch">
+            <article class="h-full border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">STEP 01</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">설치 파일 실행</span><span class="en">Run the installer</span></h3>
+              <p class="font-body text-body-md text-light-on-surface-variant"><span class="ko">'Windows 다운로드'로 받은 DISCMAN-Setup.exe를 열면 관리자 권한 없이 내 계정에 설치돼요.</span><span class="en">Open DISCMAN-Setup.exe from ‘Download for Windows’ and it installs for your account (no admin needed).</span></p>
+            </article>
+            <article class="h-full border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">STEP 02</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">PC 보호 허용</span><span class="en">Let it run</span></h3>
+              <p class="font-body text-body-md text-light-on-surface-variant"><span class="ko">'Windows의 PC 보호' 창이 뜨면 '추가 정보' → '실행'을 눌러 주세요.</span><span class="en">If ‘Windows protected your PC’ appears, click ‘More info’ → ‘Run anyway’.</span></p>
+            </article>
+            <article class="h-full border border-light-outline-variant rounded-sm bg-light-surface p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary tabular-nums">STEP 03</span>
+              <h3 class="font-title text-title-lg text-light-on-surface"><span class="ko">자동 업데이트</span><span class="en">Updates itself</span></h3>
+              <p class="font-body text-body-md text-light-on-surface-variant"><span class="ko">그다음부터는 앱이 알아서 업데이트해요. 1.2.1 이하를 쓰고 있다면 이번 한 번만 다시 받아 설치해 주세요 (설정과 음악은 그대로예요).</span><span class="en">After that, the app updates itself. If you have 1.2.1 or older, download and install it once more this time (your settings and music stay).</span></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md md:py-gutter-lg flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-xs md:gap-gutter-lg">
+      <span class="font-label text-label-sm text-light-on-surface"><span class="ko">DISCMAN · 주머니 속 CD 플레이어</span><span class="en">DISCMAN · A CD player in your pocket</span></span>
+      <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Android 10+ (<span data-v="android">4.2</span>) · Windows 10·11 64-bit (<span data-v="windows">1.2.10</span>)</span>
     </div>
-    <div class="meta mono"><span class="ko">버전 4.2 · 2026.12.16 · Android 10+ · 약 11MB · 무료</span><span class="en">Version 4.2 · Dec 16, 2026 · Android 10+ · ~11MB · Free</span></div>
-    <div class="meta mono"><span class="ko">Windows 판 1.2.10 · Windows 10·11 (64비트) · 약 143MB · 무료</span><span class="en">Windows 1.2.10 · Windows 10/11 (64-bit) · ~143MB · Free</span></div>
-
-    <div class="stage">
-      <div class="well"></div>
-      <div class="disc"></div>
-      <div class="label"></div>
-      <div class="hole"></div>
-      <div class="sheen"></div>
-      <div class="np"><div class="t mono">NOW PLAYING</div><div class="s"><span class="ko">오늘의 플레이리스트</span><span class="en">Today's playlist</span></div></div>
-      <div class="keys"><div class="key">◀◀</div><div class="key p">▶</div><div class="key">▶▶</div></div>
-    </div>
-    <div class="reflect"></div>
-  </div>
-</section>
-
-<!-- ESSENTIALS -->
-<div class="wrap">
-  <div class="ess">
-    <span class="pill"><span class="d"></span><span class="ko">무료</span><span class="en">Free</span></span>
-    <span class="pill"><span class="d"></span><span class="ko">광고 없음</span><span class="en">No ads</span></span>
-    <span class="pill"><span class="d"></span><span class="ko">로그인 없음</span><span class="en">No sign-in</span></span>
-    <span class="pill"><span class="d"></span><span class="ko">자동 업데이트</span><span class="en">Auto-updates</span></span>
-    <span class="pill"><span class="d"></span><span class="ko">오프라인 소장</span><span class="en">Keep it offline</span></span>
-  </div>
-</div>
-
-<!-- FEATURES -->
-<section class="feats">
-  <div class="wrap">
-    <div class="lead2"><span class="ko">디스크맨은 이렇게 들어요</span><span class="en">How you listen on DISCMAN</span></div>
-
-    <div class="frow">
-      <div class="fvis"><div class="vdisc"></div></div>
-      <div class="ftext"><h3><span class="ko">디스크가 진짜로 돌아요</span><span class="en">The disc really spins</span></h3>
-        <p><span class="ko">앨범 커버가 CD로 올라가 금속 데크 위에서 회전해요. 레버를 당기면 도는 속도가 바뀌고요.</span><span class="en">The album cover becomes a CD and turns on a metal deck. Pull the lever to change how fast it spins.</span></p></div>
-    </div>
-
-    <div class="frow">
-      <div class="fvis"><div class="cases"><div class="case c1"></div><div class="case c2"></div><div class="case c3"></div><div class="case c4"></div></div></div>
-      <div class="ftext"><h3><span class="ko">네 가지 금속, 넘겨 보는 케이스</span><span class="en">Four metals, cases you flip through</span></h3>
-        <p><span class="ko">블랙 · 실버 · 엠버 · 퍼플 — 테마마다 데크의 색과 질감이 달라요. 쥬얼 케이스를 넘기며 앨범을 골라요.</span><span class="en">Black · Silver · Amber · Purple — each theme gives the deck its own color and texture. Flip through jewel cases to pick an album.</span></p></div>
-    </div>
-
-    <div class="frow">
-      <div class="fvis"><div class="rainbox"><div class="cover"></div></div></div>
-      <div class="ftext"><h3><span class="ko">창밖 날씨가 화면 안으로</span><span class="en">The weather comes inside</span></h3>
-        <p><span class="ko">비와 눈이 재생 화면 위로 내려요. 날씨 앱과 이으면 지금 하늘을 그대로 따라가요.</span><span class="en">Rain and snow fall over the player. Link a weather app and it follows the sky outside.</span></p></div>
-    </div>
-
-    <div class="frow">
-      <div class="fvis"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="filechips"><span>m4a</span><span>MP3 320</span></div></div>
-      <div class="ftext"><h3><span class="ko">들은 그대로, 소장</span><span class="en">Keep what you hear</span></h3>
-        <p><span class="ko">마음에 든 곡은 앱에 담아 오프라인으로 듣고, 파일(m4a · MP3 고음질)로도 꺼내 보관해요.</span><span class="en">Save the songs you love to play offline, or export them as files (m4a · high-quality MP3).</span></p></div>
-    </div>
-
-    <div class="andmore">
-      <span class="lab"><span class="ko">그리고</span><span class="en">Plus</span></span>
-      <span class="pill"><span class="ko">차트 · 장르</span><span class="en">Charts · Genres</span></span>
-      <span class="pill"><span class="ko">비슷한 곡 이어 듣기</span><span class="en">Similar songs, nonstop</span></span>
-      <span class="pill"><span class="ko">스포티파이 모드</span><span class="en">Spotify mode</span></span>
-      <span class="pill"><span class="ko">미니 모드</span><span class="en">Mini mode</span></span>
-      <span class="pill"><span class="ko">홈 화면 위젯</span><span class="en">Home screen widgets</span></span>
-      <span class="pill"><span class="ko">한국어 · English</span><span class="en">English · 한국어</span></span>
-    </div>
-  </div>
-</section>
-
-<!-- INSTALL -->
-<section class="install" id="install">
-  <div class="wrap">
-    <h2><span class="ko">받아서 바로 설치</span><span class="en">Download and install</span></h2>
-    <p class="sub"><span class="ko">스토어가 아닌 파일로 설치해요. 처음 한 번만 '허용'하면 끝.</span><span class="en">It installs from a file, not a store. Just tap ‘Allow’ the first time.</span></p>
-    <div class="taps">
-      <div class="tap"><div class="n">1</div><h4><span class="ko">파일 받기</span><span class="en">Get the file</span></h4><p><span class="ko">다운로드 버튼으로 DISCMAN.apk를 내려받아요.</span><span class="en">Tap Download to get DISCMAN.apk.</span></p></div>
-      <div class="tap"><div class="n">2</div><h4><span class="ko">열어서 설치</span><span class="en">Open and install</span></h4><p><span class="ko">받은 파일을 누르고, '출처를 알 수 없는 앱'은 허용해 주세요.</span><span class="en">Open the file and allow ‘Install unknown apps’ when asked.</span></p></div>
-      <div class="tap"><div class="n">3</div><h4><span class="ko">바로 재생</span><span class="en">Start playing</span></h4><p><span class="ko">열면 그대로 시작해요. 가입도, 로그인도 없이.</span><span class="en">Open it and you're ready. No sign-up, no sign-in.</span></p></div>
-    </div>
-    <p class="winnote"><span class="ko"><b>Windows</b> · ‘Windows 다운로드’로 받은 DISCMAN-Setup.exe 를 열면 내 계정에 설치돼요 (관리자 권한 없이). ‘Windows의 PC 보호’ 창이 뜨면 ‘추가 정보’ → ‘실행’을 눌러 주세요. 그다음부터는 앱이 알아서 업데이트해요. 1.2.1 이하를 쓰고 있다면 이번 한 번만 다시 받아 설치해 주세요 (설정과 음악은 그대로예요).</span><span class="en"><b>Windows</b> · Open DISCMAN-Setup.exe from ‘Download for Windows’ and it installs for your account (no admin needed). If ‘Windows protected your PC’ appears, click ‘More info’ → ‘Run anyway’. After that, the app updates itself. If you have 1.2.1 or older, download and install it once more this time (your settings and music stay).</span></p>
-  </div>
-</section>
-
-<!-- FINAL -->
-<section class="final" id="get">
-  <div class="wrap">
-    <div class="cd"></div>
-    <h2><span class="ko">한 장 꺼내 올려 볼까요?</span><span class="en">Ready to put one on?</span></h2>
-    <div class="cta">
-      <a class="btn btn-holo btn-lg" href="https://github.com/jksinske/discman/releases/latest/download/DISCMAN.apk">▶ <span class="ko">Android 다운로드</span><span class="en">Download for Android</span></a>
-      <a class="btn btn-ghost btn-lg" href="https://github.com/jksinske/discman/releases/download/pc/DISCMAN-Setup.exe"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20.5h8M12 16.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ko">Windows 다운로드</span><span class="en">Download for Windows</span></a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap"><span class="ko">DISCMAN · 가까운 사람들과 조용히 나눠 듣는 앱. 링크는 아는 사람에게만.</span><span class="en">DISCMAN · An app quietly shared among close friends. Please pass the link only to people you know.</span></div>
-</footer>
+  </footer>
 
 <script>
-  const root=document.documentElement,t=document.getElementById('theme');
-  t.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';};
+(function(){
+  var root=document.documentElement, $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
   // 언어 바꾸기 (고른 값은 기억)
-  const langBtns=document.querySelectorAll('.lang button');
+  var TITLE={ko:'DISCMAN — 주머니 속 CD 플레이어',en:'DISCMAN — A CD player in your pocket'};
+  var langBtns=$$('[data-l]');
   function setLang(l,save){
     root.lang=l;
-    langBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false'));
-    t.setAttribute('aria-label',l==='ko'?'테마':'Theme');
+    langBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false')});
+    $$('[data-ko]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l))});
+    document.title=TITLE[l];
     if(save){try{localStorage.setItem('lang',l)}catch(e){}}
   }
-  langBtns.forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
+  langBtns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l,true)})});
   setLang(root.lang==='en'?'en':'ko');
-  // vary equalizer bar start heights
-  document.querySelectorAll('.eq i').forEach((b,i)=>{b.style.height=(30+i*12)+'px';});
+
+  // 버전: 사양 줄이 원본 (PC판이 사양 줄만 바꿔도 위 작은 표 · 맨 아래 줄이 따라감)
+  var va=($('[data-spec=android]').textContent.match(/(?:버전|Version)\s+([\d.]+)/)||[])[1];
+  var vw=($('[data-spec=windows]').textContent.match(/Windows(?:\s*판)?\s+(\d[\d.]*)/)||[])[1];
+  $$('[data-v=android]').forEach(function(e){if(va)e.textContent=va});
+  $$('[data-v=windows]').forEach(function(e){if(vw)e.textContent=vw});
+
+  // 데크: 재생 · 빠르기
+  var disc=$('#cd-disc'), icon=$('#play-toggle-icon'), status=$('#deck-status-label'), speedLabel=$('#speed-btn-label');
+  var playing=true, speeds=[1.0,1.5,0.8], si=0;
+  function showStatus(){status.textContent=(playing?'PLAYING · ':'PAUSED · ')+speeds[si].toFixed(1)+'X'}
+  $('#play-toggle-btn').addEventListener('click',function(){
+    playing=!playing;
+    disc.classList.toggle('disc-paused',!playing);
+    icon.textContent=playing?'pause':'play_arrow';
+    showStatus();
+  });
+  $('#speed-btn').addEventListener('click',function(){
+    si=(si+1)%speeds.length;
+    disc.style.animationDuration=(6/speeds[si]).toFixed(2)+'s';
+    speedLabel.textContent=speeds[si].toFixed(1)+'x';
+    showStatus();
+  });
+
+  // 데크: 금속 4가지 (시안 색) · 미니멀 4가지 (앱 미니멀 테마 색 그대로 · Metal.kt MinPurple … MinPink)
+  var METAL={black:['bg-deck-black','text-light-inverse-on-surface'],silver:['bg-deck-silver','text-light-on-surface'],
+    amber:['bg-deck-amber','text-light-on-surface'],purple:['bg-deck-purple','text-light-inverse-on-surface']};
+  var MIN={
+    purple:{bg1:'#F0EFF8',bg2:'#E7E5F2',c0:'#FFFFFF',c1:'#F4F2FC',c2:'#E9E7F2',lift:'rgba(255,255,255,.9)',sh:'rgba(185,182,202,.7)',drop:'rgba(150,146,175,.45)',hi:'rgba(255,255,255,.9)',
+      acc:'#8052F2',accA:'#B58CFF',accB:'#6638E0',on:'#FFFFFF',ink:'#20202C',line:'#E1DFEC'},
+    orange:{bg1:'#F6EEE6',bg2:'#ECE1D5',c0:'#FFFFFF',c1:'#FAF3EC',c2:'#EDE2D7',lift:'rgba(255,255,255,.9)',sh:'rgba(205,185,166,.7)',drop:'rgba(170,145,120,.42)',hi:'rgba(255,255,255,.9)',
+      acc:'#FF941E',accA:'#FFB75E',accB:'#EB7A0A',on:'#3A2414',ink:'#2A1C10',line:'#E9DED2'},
+    blue:{bg1:'#253650',bg2:'#1A2639',c0:'#354B68',c1:'#2C3F59',c2:'#23344B',lift:'rgba(64,90,124,.55)',sh:'rgba(13,21,32,.85)',drop:'rgba(13,21,32,.38)',hi:'rgba(255,255,255,.2)',
+      acc:'#20B9F5',accA:'#5FD3FF',accB:'#1287D6',on:'#0B2236',ink:'#EEF3FA',line:'rgba(255,255,255,.08)'},
+    pink:{bg1:'#F7EFF8',bg2:'#EEE3F0',c0:'#FFFFFF',c1:'#FBF5FC',c2:'#EFE5F1',lift:'rgba(255,255,255,.9)',sh:'rgba(201,180,204,.7)',drop:'rgba(170,140,175,.42)',hi:'rgba(255,255,255,.9)',
+      acc:'#E34BE8',accA:'#F58AF7',accB:'#C433D6',on:'#FFFFFF',ink:'#261A2A',line:'#EADCEC'}
+  };
+  var chassis=$('#deck-chassis'), cur={mode:'metal',metal:'black',minimal:'purple'};
+  var ALL=['bg-deck-black','bg-deck-silver','bg-deck-amber','bg-deck-purple','text-light-inverse-on-surface','text-light-on-surface'];
+  function setDeck(mode,name){
+    cur.mode=mode; if(name)cur[mode]=name; name=cur[mode];
+    ALL.forEach(function(c){chassis.classList.remove(c)});
+    if(mode==='metal'){chassis.classList.add(METAL[name][0],METAL[name][1])}
+    else{var s=MIN[name];for(var k in s)chassis.style.setProperty('--m-'+k,s[k])}
+    chassis.dataset.mode=mode; chassis.dataset.theme=name;
+    $$('button[data-mode]').forEach(function(b){if(!b.classList.contains('dk-sw'))b.setAttribute('aria-pressed',b.dataset.mode===mode?'true':'false')});
+    $$('[data-group]').forEach(function(g){g.hidden=g.dataset.group!==mode});
+    $$('.dk-sw').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.mode===mode&&b.dataset.theme===name)?'true':'false')});
+  }
+  $$('button[data-mode]').forEach(function(b){b.addEventListener('click',function(){
+    setDeck(b.dataset.mode,b.classList.contains('dk-sw')?b.dataset.theme:null)})});
+
+  // 설치 안내 탭 (받기 버튼을 눌러도 그 판 안내로)
+  var ORDER=['android','galaxy','windows'], tabs={}, panels={}, cur='android', touched=false;
+  ORDER.forEach(function(k){tabs[k]=$('#tab-'+k);panels[k]=$('#panel-'+k)});
+  function selectTab(p,focus){
+    cur=p;
+    ORDER.forEach(function(k){
+      var on=k===p;
+      tabs[k].setAttribute('aria-selected',on?'true':'false');
+      tabs[k].setAttribute('tabindex',on?'0':'-1');
+      panels[k].hidden=!on;
+    });
+    if(focus)tabs[p].focus();
+  }
+  // 갤럭시에서 열면 처음부터 갤럭시 안내 (삼성 인터넷 · 모델 이름 SM-… · 크롬은 모델을 따로 물어봄)
+  var galaxy=/SamsungBrowser|SM-[A-Z0-9]/i.test(navigator.userAgent);
+  if(galaxy)selectTab('galaxy');
+  if(!galaxy&&navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){
+    navigator.userAgentData.getHighEntropyValues(['model']).then(function(v){
+      if(/^SM-/i.test(v.model||'')){galaxy=true;if(!touched)selectTab('galaxy')}
+    }).catch(function(){});
+  }
+  $$('[data-tab]').forEach(function(e){e.addEventListener('click',function(){
+    touched=true;
+    var t=e.dataset.tab;
+    if(t==='android'&&galaxy&&e.getAttribute('role')!=='tab')t='galaxy';   // 갤럭시에서 Android 다운로드를 누르면 갤럭시 안내로
+    selectTab(t);
+  })});
+  $('[role=tablist]').addEventListener('keydown',function(ev){
+    var i=ORDER.indexOf(cur);
+    if(ev.key==='ArrowRight')i=(i+1)%ORDER.length;
+    else if(ev.key==='ArrowLeft')i=(i+ORDER.length-1)%ORDER.length;
+    else if(ev.key==='Home')i=0;
+    else if(ev.key==='End')i=ORDER.length-1;
+    else return;
+    ev.preventDefault(); touched=true;
+    selectTab(ORDER[i],true);
+  });
+})();
 </script>
 </body>
 </html>
