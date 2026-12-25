@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISCMAN 개인정보처리방침 · Privacy Policy</title>
+<meta name="description" content="DISCMAN 안드로이드 앱이 다루는 정보와 구글 드라이브 백업 안내. Privacy policy for the DISCMAN Android app.">
+<script>
+  // 첫 쪽(index.html)과 같은 규칙: ?lang= → 고른 값 → 브라우저 언어, 밝기도 같이 따라감
+  (function(){
+    var q=new URLSearchParams(location.search).get('lang'),s=null,t=null;
+    try{s=localStorage.getItem('lang');t=localStorage.getItem('theme')}catch(e){}
+    var ok=function(v){return v==='ko'||v==='en'};
+    document.documentElement.lang=ok(q)?q:ok(s)?s:((navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en');
+    if(t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fff;--low:#f6f2f7;--ink:#1b1b1e;--ink2:#5b4041;--line:#e4e1e6;--acc:#be123c}
+  html.dark{color-scheme:dark;--bg:#131316;--low:#1b1b1e;--ink:#e4e1e6;--ink2:#e3bdbf;--line:#5b4041;--acc:#f43f5e}
+  html[lang="ko"] .en,html[lang="en"] .ko{display:none}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Geist,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  html[lang="ko"] body{word-break:keep-all}
+  header{border-bottom:1px solid var(--line)}
+  .bar{max-width:760px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+  .logo{font:700 20px Outfit,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+  .logo:before{content:"";width:11px;height:11px;border-radius:50%;background:#be123c}
+  .lang{border:1px solid var(--line);border-radius:4px;background:var(--low);padding:2px}
+  .lang button{border:0;border-radius:3px;background:none;color:var(--ink2);font:600 12px Geist,sans-serif;padding:5px 10px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  main{max-width:760px;margin:auto;padding:36px 20px 64px}
+  h1{font:700 30px/1.25 Outfit,"Malgun Gothic",sans-serif;margin:0 0 6px}
+  h2{font:700 20px/1.35 Outfit,"Malgun Gothic",sans-serif;margin:36px 0 8px}
+  p{margin:8px 0}ul{margin:8px 0;padding-left:20px}li{margin:5px 0}
+  a{color:var(--acc)}.sub{color:var(--ink2);font-size:14px}
+  .box{background:var(--low);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="./">DISCMAN</a>
+  <div class="lang" role="group" aria-label="언어 · Language"><button type="button" data-l="ko" lang="ko">KO</button><button type="button" data-l="en" lang="en">EN</button></div>
+</div></header>
+
+<main class="ko">
+  <h1>개인정보처리방침</h1>
+  <p class="sub">DISCMAN 안드로이드 앱 · 시행일 2026년 12월 25일</p>
+  <div class="box"><b>짧게 말하면</b>
+    <ul>
+      <li>개발자는 여러분의 정보를 받거나 모으지 않아요. 개발자가 운영하는 서버가 없어요.</li>
+      <li>광고와 이용 통계 수집이 없고, DISCMAN 회원 가입도 없어요.</li>
+      <li>구글 드라이브 백업은 직접 연결했을 때만 켜지고, 백업은 여러분의 드라이브에만 저장돼요.</li>
+    </ul></div>
+
+  <h2>휴대폰에 저장하는 것</h2>
+  <p>좋아요, 플레이리스트, 재생 기록, 설정, 앱에 저장한 음원은 휴대폰 안에 저장돼요. 앱을 지우면 앱 안의 자료도 지워져요. 휴대폰 자체의 구글 백업을 켜 두었다면 안드로이드가 음원을 뺀 앱 자료를 그 백업에 넣을 수 있어요.</p>
+
+  <h2>구글 드라이브 자동 백업 (선택)</h2>
+  <p>설정에서 <b>구글 드라이브 자동 백업</b>을 연결하면 앱이 구글에 아래 권한 하나를 요청해요.</p>
+  <ul>
+    <li><b>권한:</b> 드라이브 안의 DISCMAN 전용 칸을 보고, 만들고, 지우기 (<code>drive.appdata</code>). 드라이브의 다른 파일은 볼 수 없어요.</li>
+    <li><b>읽는 계정 정보:</b> 연결한 구글 계정의 이메일 주소. 어느 계정에 연결됐는지 화면에 보여 주고 다음 백업에 같은 계정을 쓰려고 휴대폰에만 저장해요.</li>
+    <li><b>올리는 것:</b> 좋아요, 플레이리스트, 재생 기록, 앱 설정, 곡마다 찾아 둔 유튜브 영상 정보, 휴대폰 모델 이름, 이 앱이 만든 임의의 기기 번호, 백업 시각. 음원은 올리지 않아요.</li>
+    <li><b>쓰는 곳:</b> 백업과 불러오기에만 써요.</li>
+    <li><b>보관:</b> 휴대폰마다 최근 백업 5개를 남기고 오래된 것은 지워요.</li>
+    <li><b>공유:</b> 개발자나 다른 누구에게도 보내지 않아요. 광고에 쓰거나 팔지 않고, 인공지능 학습에도 쓰지 않아요.</li>
+  </ul>
+  <p>DISCMAN이 Google API에서 받은 정보를 사용하고 전송하는 방식은 제한적 사용 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 지켜요.</p>
+
+  <h2>연결 끊기와 백업 지우기</h2>
+  <ul>
+    <li><b>자동 백업 멈추기:</b> 앱의 바로가기 → 드라이브 연결 끊기. 올려 둔 백업은 남아요.</li>
+    <li><b>구글 권한 거두기:</b> <a href="https://myaccount.google.com/connections">구글 계정의 연결된 앱</a>에서 DISCMAN을 지워요.</li>
+    <li><b>백업 지우기:</b> 컴퓨터에서 구글 드라이브 → 설정 → 앱 관리 → DISCMAN → 숨겨진 앱 데이터 삭제.</li>
+  </ul>
+
+  <h2>인터넷으로 연결하는 곳</h2>
+  <p>노래를 찾고 들려주려면 다른 서비스에 연결해야 해요. 이때 검색어, 곡 제목, 가수 이름과 인터넷 주소(IP) 같은 기본 접속 정보가 그 서비스에 전달되고, 각 서비스의 방침에 따라 처리돼요.</p>
+  <ul>
+    <li><b>음원·영상:</b> 유튜브, 유튜브 뮤직</li>
+    <li><b>차트·앨범 그림·곡 정보:</b> 스포티파이, 애플 뮤직, FLO, 멜론, 지니, 디저</li>
+    <li><b>가사:</b> LRCLIB, Paxsenix</li>
+    <li><b>앱 업데이트:</b> GitHub</li>
+  </ul>
+  <p>스포티파이 연결용 키를 직접 넣으면 그 키는 휴대폰에만 저장되고 스포티파이에만 보내요. 드라이브 백업에는 들어가지 않아요.</p>
+
+  <h2>보안</h2>
+  <p>인터넷 통신은 암호화(HTTPS)해요. 구글 비밀번호는 앱이 보거나 저장하지 않고, 로그인은 구글 화면에서 이뤄져요.</p>
+
+  <h2>바뀌는 내용과 문의</h2>
+  <p>내용이 바뀌면 이 쪽을 고치고 시행일을 새로 적어요. 궁금한 점은 <a href="https://github.com/jksinske/discman/issues">GitHub 문의</a>에 남겨 주세요. 누구나 볼 수 있는 곳이니 개인정보는 적지 마세요.</p>
+</main>
+
+<main class="en">
+  <h1>Privacy Policy</h1>
+  <p class="sub">DISCMAN for Android · Effective December 25, 2026</p>
+  <div class="box"><b>In short</b>
+    <ul>
+      <li>The developer doesn't receive or collect your information. There is no developer-run server.</li>
+      <li>No ads, no usage analytics, and no DISCMAN account.</li>
+      <li>Google Drive backup is on only if you connect it, and backups are stored only in your own Drive.</li>
+    </ul></div>
+
+  <h2>What's stored on your phone</h2>
+  <p>Likes, playlists, play history, settings and songs you save in the app are stored on your phone. Uninstalling the app deletes the data inside it. If your phone's own Google backup is on, Android may include app data, except saved songs, in that backup.</p>
+
+  <h2>Google Drive auto backup (optional)</h2>
+  <p>If you connect <b>Google Drive auto backup</b> in settings, the app asks Google for one permission.</p>
+  <ul>
+    <li><b>Permission:</b> view, create and delete DISCMAN's own hidden folder in your Drive (<code>drive.appdata</code>). The app can't see your other Drive files.</li>
+    <li><b>Account information read:</b> the email address of the connected Google account. It's stored only on your phone, to show which account is connected and to use the same account for the next backup.</li>
+    <li><b>What's uploaded:</b> likes, playlists, play history, app settings, the YouTube match found for each song, your phone's model name, a random device number made by the app, and the backup time. Saved songs aren't uploaded.</li>
+    <li><b>Use:</b> only to back up and restore your data.</li>
+    <li><b>Retention:</b> the 5 most recent backups per phone are kept and older ones are deleted.</li>
+    <li><b>Sharing:</b> it isn't sent to the developer or anyone else, used for ads, sold, or used to train AI.</li>
+  </ul>
+  <p>DISCMAN's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>Disconnecting and deleting backups</h2>
+  <ul>
+    <li><b>Stop auto backup:</b> in the app, More → Disconnect Drive. Existing backups stay.</li>
+    <li><b>Remove Google access:</b> remove DISCMAN from <a href="https://myaccount.google.com/connections">your Google Account's connected apps</a>.</li>
+    <li><b>Delete backups:</b> on a computer, Google Drive → Settings → Manage apps → DISCMAN → Delete hidden app data.</li>
+  </ul>
+
+  <h2>Services the app connects to</h2>
+  <p>To find and play music, the app connects to other services. They receive search terms, song titles, artist names and basic connection information such as your IP address, and handle it under their own policies.</p>
+  <ul>
+    <li><b>Audio and video:</b> YouTube, YouTube Music</li>
+    <li><b>Charts, album art and song information:</b> Spotify, Apple Music, FLO, Melon, Genie, Deezer</li>
+    <li><b>Lyrics:</b> LRCLIB, Paxsenix</li>
+    <li><b>App updates:</b> GitHub</li>
+  </ul>
+  <p>If you enter your own Spotify key, it's stored only on your phone and sent only to Spotify. It isn't included in Drive backups.</p>
+
+  <h2>Security</h2>
+  <p>Internet traffic is encrypted (HTTPS). The app never sees or stores your Google password; you sign in on Google's own screen.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, this page and its effective date will be updated. For questions, open a <a href="https://github.com/jksinske/discman/issues">GitHub issue</a>. Issues are public, so please don't include personal information.</p>
+</main>
+<script>
+  (function(){
+    var bs=[].slice.call(document.querySelectorAll('[data-l]'));
+    function show(){bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===document.documentElement.lang)})}
+    bs.forEach(function(b){b.onclick=function(){document.documentElement.lang=b.dataset.l;try{localStorage.setItem('lang',b.dataset.l)}catch(e){}show()}});show();
+  })();
+</script>
+</body>
+</html>
